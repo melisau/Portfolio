@@ -18,7 +18,7 @@ export const profile = {
   summary:
     "React, FastAPI ve PostgreSQL ile arayüzden veritabanına uzanan projeler üzerinde çalışıyorum.",
   about:
-    "Bireysel projelerimde Budget Buddy ile bütçe takibi ve hesap yetkilendirmesi, Luma ile dijital davetiye ve misafir yanıtları, Pin & Paper Journal ile tarayıcı tarafı şifreleme üzerinde çalışıyorum. Bu projelerde React, Next.js, FastAPI, Supabase ve PostgreSQL kullanıyorum.",
+    "Bireysel projelerimde Budget Buddy ile bütçe takibi ve hesap yetkilendirmesi, Luma ile dijital davetiye ve misafir yanıtları, Scraply ile tarayıcı tarafı şifreleme üzerinde çalışıyorum. Bu projelerde React, Next.js, FastAPI, Supabase ve PostgreSQL kullanıyorum.",
   email: "melisauyar5225@gmail.com",
   phone: "+90 537 428 00 11",
   location: "Muğla, Türkiye",
@@ -102,11 +102,11 @@ export const projects: Project[] = [
     sourceUrl: "https://github.com/melisau/Mitzi",
   },
   {
-    title: "Pin & Paper Journal",
+    title: "Scraply",
     slug: "pin-paper-journal",
     category: "Encrypted Journal Application",
-    summary: "A visual journal with browser-encrypted text, photos and drawings, an encrypted media cache, protected drafts and recovery codes.",
-    technologies: ["Next.js","TypeScript","Supabase","Web Crypto","IndexedDB"],
+    summary: "A Pinterest-inspired digital bullet journal for web and mobile: browser-encrypted text, photos and drawings, optional journal locks, recovery codes and a Flutter app sharing the same encryption.",
+    technologies: ["Next.js","TypeScript","Flutter","Supabase","Web Crypto"],
     year: "Personal Project",
     accent: "#9a5c67",
     image: "/projects/journal.png",
@@ -190,7 +190,7 @@ export const experience: Experience[] = [
     title: "Full-Stack Developer · Bireysel Projeler",
     organization: "Bireysel Projeler",
     period: "Ağustos 2025 — Günümüz",
-    description: "Budget Buddy, Pin & Paper Journal ve Luma'yı bireysel projeler olarak tasarlıyor ve geliştiriyorum. Bütçe takibi, tarayıcı tarafı şifreleme ve dijital davetiye akışları üzerinde çalışıyor; arayüz, API ve veri modellerini geliştiriyorum.",
+    description: "Budget Buddy, Scraply ve Luma'yı bireysel projeler olarak tasarlıyor ve geliştiriyorum. Bütçe takibi, tarayıcı tarafı şifreleme ve dijital davetiye akışları üzerinde çalışıyor; arayüz, API ve veri modellerini geliştiriyorum.",
   },
   {
     title: "Full-Stack Developer",

@@ -269,7 +269,7 @@ export const projectDetails = [
   },
   {
     "slug": "pin-paper-journal",
-    "title": "Pin & Paper Journal",
+    "title": "Scraply",
     "image": "/projects/journal.png",
     "stack": [
       "Next.js",
@@ -277,7 +277,8 @@ export const projectDetails = [
       "Supabase Auth",
       "PostgreSQL / RLS",
       "Web Crypto API",
-      "IndexedDB"
+      "IndexedDB",
+      "Flutter / Dart"
     ],
     "sources": [
       {
@@ -286,11 +287,15 @@ export const projectDetails = [
       },
       {
         "label": "Encrypted media",
-        "url": "https://github.com/melisau/pin-paper-journal/blob/077e4c02b0dfe97eb741f883c468ef37e319ef1b/lib/asset-repository.ts"
+        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/lib/asset-repository.ts"
       },
       {
         "label": "Encrypted drafts",
-        "url": "https://github.com/melisau/pin-paper-journal/blob/077e4c02b0dfe97eb741f883c468ef37e319ef1b/lib/cloud-drafts.ts"
+        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/lib/cloud-drafts.ts"
+      },
+      {
+        "label": "Mobile app",
+        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/mobile/README.md"
       }
     ],
     "links": [
@@ -299,14 +304,14 @@ export const projectDetails = [
         "url": "https://github.com/melisau/pin-paper-journal"
       }
     ],
-    "reviewedAt": "2026-10-21",
+    "reviewedAt": "2026-12-06",
     "copy": {
       "tr": {
-        "tagline": "Yazı, fotoğraf ve çizimleri şifreli bir dijital defterde bir araya getir.",
+        "tagline": "Pinterest esintili, web ve mobilde aynı şifrelemeyle çalışan dijital bullet journal.",
         "problem": "Görsel günlüklerin kişisel içerikleri kolay düzenlemesi kadar, hesabın ve saklanan verinin sınırlarını koruması da önemli.",
         "goal": "Çok sayfalı görsel günlük düzenini; hesaplara özel veri, tarayıcıda şifrelenen medya, kurtarma ve yerel taslak korumasıyla birleştirmek.",
         "role": "Full-stack geliştirme",
-        "scope": "Bireysel full-stack proje: görsel defter editörü, Supabase hesapları, metin ve medya şifreleme, yedek/kurtarma, mobil kullanım; yerel geliştirmede sürüm kontrollü eşitleme ve tema çalışmaları.",
+        "scope": "Bireysel full-stack proje: Next.js web uygulaması ve aynı Supabase hesabı ile şifrelemeyi kullanan Flutter Android/iOS uygulaması; görsel defter editörü, metin ve medya şifreleme, defter kilitleri, yedek/kurtarma.",
         "features": [
           "Çok sayfalı defterler, fotoğraf, sticker, çizim, kâğıt stilleri ve planlayıcı şablonları",
           "Supabase Auth, e-posta doğrulama, parola kurtarma ve sahip bazlı PostgreSQL RLS",
@@ -314,12 +319,14 @@ export const projectDetails = [
           "Şifreli IndexedDB medya önbelleği ve şifreli bekleyen bulut taslakları",
           "Kurtarma koduyla ana anahtarı açma; parola değişiminde aynı içeriğe erişimi koruma",
           "Fotoğraf sıkıştırma, görünür sayfa medyasını yükleme ve parolalı defter yedeği",
-          "Türkçe/İngilizce arayüz, mobil defter kitaplığı ve okuma modu"
+          "Türkçe/İngilizce arayüz (Türkçe tarayıcıda otomatik Türkçe), mobil defter kitaplığı ve okuma modu",
+          "Flutter mobil uygulama: aynı hesap ve uçtan uca şifreleme, web formatıyla uyumlu kalem çizimi"
         ],
         "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / özel Storage. Metin ve medya tarayıcıda Web Crypto ile şifrelenir; IndexedDB şifreli medya önbelleği tutar. Yerel geliştirmedeki sürümlü SQL snapshot/RPC akışı, kaydı beklenen defter revizyonuyla aynı transaction içinde karşılaştırır.",
         "decisions": [
           "Her şifreli değer yeni 96-bit IV kullanır; parola sarma anahtarı rastgele salt ve 600.000 PBKDF2-HMAC-SHA-256 yinelemesiyle türetilir.",
           "Kurtarma kodunun açık biçimi sunucuda tutulmaz; parola değişiminde içerik anahtarı değil sarılmış kopyası yenilenir.",
+          "Çizimler en fazla 1600 px / 512 KiB şeffaf WebP olarak şifreli sayfa verisinde saklanır; hesap başına 250 MiB kota sayfa ve dosyaları birlikte sınırlar.",
           "Medya indirme sonrası tarayıcıda çözülür; önbellek ve bekleyen taslaklar açık metin yerine şifreli tutulur.",
           "Yerel eşitleme geliştirmesinde çakışma otomatik ezilmez; taslak yeni anahtarla ayrı deftere kurtarılır."
         ],
@@ -328,15 +335,15 @@ export const projectDetails = [
           "Kesintide taslağı kaybetmemek: senkronize edilmemiş içerik şifreli saklanır.",
           "Birden fazla sekmeden eski kayıt: yerel sürüm denetimi eski revizyonu reddeder ve sekme taslaklarını ayırır."
         ],
-        "limits": "Medya şifrelemesi artık kaynakta uygulanmış durumda; README’deki gelecek zaman ifadesi geride kalmış. Sürüm kontrollü eşitleme ve tema değişiklikleri yerel çalışma olarak incelendi; bağımsız güvenlik incelemesi ve canlı iki cihaz kabulü yerine geçmez.",
-        "caption": "Journal tasarım önizlemesi"
+        "limits": "README’ye göre ilk güvenlik uygulamasıdır ve hassas veriler için bağımsız güvenlik incelemesi gerekir. Mobil uygulama mağazada yayınlanmış olarak sunulmaz; web ve mobil uyumluluğu ortak sözleşme ve şifreleme testleriyle korunur.",
+        "caption": "Scraply tasarım önizlemesi"
       },
       "en": {
-        "tagline": "Bring writing, photos and drawings together in an encrypted digital notebook.",
+        "tagline": "A Pinterest-inspired digital bullet journal, encrypted the same way on web and mobile.",
         "problem": "A visual journal needs both flexible creative editing and clear boundaries around accounts and stored personal content.",
         "goal": "Combine multi-page visual journaling with owner-only data, browser-encrypted media, recovery and local draft protection.",
         "role": "Full-stack development",
-        "scope": "Personal full-stack project: visual notebook editor, Supabase accounts, text/media encryption, backup and recovery, mobile use; local development includes versioned sync and theme work.",
+        "scope": "Personal full-stack project: a Next.js web app and a Flutter Android/iOS app sharing the same Supabase account and encryption; visual notebook editor, text/media encryption, journal locks, backup and recovery.",
         "features": [
           "Multi-page notebooks, photos, stickers, drawings, paper styles and planner templates",
           "Supabase Auth, email verification, password recovery and owner-scoped PostgreSQL RLS",
@@ -344,12 +351,14 @@ export const projectDetails = [
           "Encrypted IndexedDB media cache and encrypted pending cloud drafts",
           "Recovery-code access to the master key, preserving content through password changes",
           "Photo compression, visible-page media loading and password-protected notebook backups",
-          "Turkish/English interface, mobile notebook library and reading mode"
+          "Turkish/English interface (Turkish picked automatically for Turkish browsers), mobile notebook library and reading mode",
+          "Flutter mobile app with the same account and end-to-end encryption, plus pen drawing compatible with the web format"
         ],
         "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / private Storage. Web Crypto encrypts text and media in the browser; IndexedDB stores encrypted media caches. The locally developed versioned SQL snapshot/RPC flow checks the expected notebook revision within the write transaction.",
         "decisions": [
           "Each encrypted value uses a fresh 96-bit IV; wrapping keys use a random salt and 600,000 PBKDF2-HMAC-SHA-256 iterations.",
           "Readable recovery codes are not stored on the server; password changes replace the wrapped key, not the content key.",
+          "Drawings are stored as transparent WebP (max 1600 px / 512 KiB) inside the encrypted page payload; a 250 MiB per-account allowance covers pages and files together.",
           "Media is decrypted after download; cached media and pending drafts stay encrypted rather than plaintext.",
           "Local sync work rejects conflicting overwrites and recovers drafts into a separate notebook with a new key."
         ],
@@ -358,15 +367,15 @@ export const projectDetails = [
           "Preserving interrupted edits: unsynced drafts stay encrypted.",
           "Stale saves from multiple tabs: local revision checks reject old writes and isolate tab drafts."
         ],
-        "limits": "Media encryption is implemented in source despite older README wording. Versioned sync and themes were reviewed as local work, not independent security review or live two-device acceptance.",
-        "caption": "Journal design preview"
+        "limits": "The README describes this as an initial security implementation that needs independent review before handling highly sensitive data. The mobile app is not presented as a store release; web/mobile compatibility is guarded by a shared contract and crypto tests.",
+        "caption": "Scraply design preview"
       },
       "de": {
-        "tagline": "Texte, Fotos und Zeichnungen in einem verschlüsselten digitalen Notizbuch verbinden.",
+        "tagline": "Ein von Pinterest inspiriertes digitales Bullet Journal, auf Web und Mobilgerät gleich verschlüsselt.",
         "problem": "Ein visuelles Tagebuch benötigt flexible Gestaltung und klare Grenzen für Konten und persönliche Inhalte.",
         "goal": "Mehrseitige visuelle Tagebücher mit kontoeigenen Daten, im Browser verschlüsselten Medien, Wiederherstellung und lokalen Entwürfen verbinden.",
         "role": "Full-Stack-Entwicklung",
-        "scope": "Persönliches Full-Stack-Projekt: visueller Editor, Supabase-Konten, Text-/Medienverschlüsselung, Sicherung und Wiederherstellung sowie mobile Nutzung; lokale Arbeit an versionierter Synchronisierung und Themes.",
+        "scope": "Persönliches Full-Stack-Projekt: Next.js-Web-App und Flutter-App für Android/iOS mit demselben Supabase-Konto und derselben Verschlüsselung; visueller Editor, Text-/Medienverschlüsselung, Journal-Sperren, Sicherung und Wiederherstellung.",
         "features": [
           "Mehrseitige Notizbücher, Fotos, Sticker, Zeichnungen, Papierstile und Planervorlagen",
           "Supabase Auth, E-Mail-Bestätigung, Passwortwiederherstellung und kontobezogenes PostgreSQL RLS",
@@ -374,12 +383,14 @@ export const projectDetails = [
           "Verschlüsselter IndexedDB-Mediencache und verschlüsselte ausstehende Cloud-Entwürfe",
           "Hauptschlüssel per Wiederherstellungscode öffnen und Inhalte bei Passwortänderung erhalten",
           "Fotokompression, Medienladen für sichtbare Seiten und passwortgeschützte Sicherungen",
-          "Türkische/englische Oberfläche, mobile Notizbuchbibliothek und Lesemodus"
+          "Türkische/englische Oberfläche (Türkisch automatisch bei türkischem Browser), mobile Notizbuchbibliothek und Lesemodus",
+          "Flutter-App mit demselben Konto und Ende-zu-Ende-Verschlüsselung sowie zum Web kompatiblem Stiftzeichnen"
         ],
         "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / privater Storage. Web Crypto verschlüsselt Text und Medien im Browser; IndexedDB speichert verschlüsselte Medien. Der lokal entwickelte versionierte SQL-Snapshot/RPC prüft die erwartete Notizbuchrevision innerhalb der Schreibtransaktion.",
         "decisions": [
           "Jeder verschlüsselte Wert nutzt einen neuen 96-Bit-IV; Schlüsselableitung erfolgt mit zufälligem Salt und 600.000 PBKDF2-HMAC-SHA-256-Iterationen.",
           "Lesbare Wiederherstellungscodes werden nicht serverseitig gespeichert; Passwortänderungen erneuern den verpackten Schlüssel, nicht den Inhaltsschlüssel.",
+          "Zeichnungen werden als transparentes WebP (max. 1600 px / 512 KiB) in der verschlüsselten Seite gespeichert; 250 MiB pro Konto gelten für Seiten und Dateien zusammen.",
           "Medien werden nach dem Download entschlüsselt; Cache und ausstehende Entwürfe bleiben verschlüsselt.",
           "Die lokale Synchronisierung verweigert widersprüchliche Überschreibungen und rettet Entwürfe in ein neues Notizbuch."
         ],
@@ -388,14 +399,14 @@ export const projectDetails = [
           "Unterbrochene Bearbeitung: ungesendete Entwürfe bleiben verschlüsselt.",
           "Veraltete Speicherungen aus mehreren Tabs: lokale Revisionsprüfung und getrennte Entwürfe verhindern Überschreiben."
         ],
-        "limits": "Medienverschlüsselung ist im Code vorhanden, obwohl die README ältere Formulierungen enthält. Versionierte Synchronisierung und Themes wurden als lokale Arbeit geprüft, nicht als unabhängige Sicherheits- oder Live-Geräteabnahme.",
-        "caption": "Journal-Designvorschau"
+        "limits": "Laut README eine erste Sicherheitsimplementierung, die vor sensiblen Daten unabhängig geprüft werden sollte. Die mobile App wird nicht als Store-Veröffentlichung dargestellt; Web/Mobil-Kompatibilität sichern ein gemeinsamer Vertrag und Krypto-Tests.",
+        "caption": "Scraply-Designvorschau"
       }
     },
     "sourceRevisions": {
-      "pin-paper-journal": "077e4c02b0dfe97eb741f883c468ef37e319ef1b"
+      "pin-paper-journal": "059f9956d809d1f935ae0cde08ada2c5523d8275"
     },
-    "editorialNote": "Includes read-only local development review of versioned sync and themes on 2026-10-21. Local changes are not claimed as a deployed release."
+    "editorialNote": "Renamed to Scraply and reviewed against GitHub main on 2026-12-06. The mobile app is not claimed as a deployed release."
   },
   {
     "slug": "be-a-real-developer",

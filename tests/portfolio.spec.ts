@@ -326,7 +326,7 @@ test('reviewed project content retains current features and source revisions in 
   };
   for (const [slug, patterns] of Object.entries(highlights)) {
     const project = projectDetails.find(item => item.slug === slug)!;
-    expect(project.reviewedAt).toBe(slug === 'budget-buddy' ? '2026-11-16' : '2026-10-21');
+    expect(project.reviewedAt).toBe(({ 'budget-buddy': '2026-11-16', 'pin-paper-journal': '2026-12-06' } as Record<string, string>)[slug] ?? '2026-10-21');
     expect(Object.values(project.sourceRevisions ?? {}).length).toBeGreaterThan(0);
     for (const revision of Object.values(project.sourceRevisions ?? {})) expect(revision).toMatch(/^[a-f0-9]{40}$/);
     expect(project.sources.length).toBeGreaterThanOrEqual(2);
