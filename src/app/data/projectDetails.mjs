@@ -275,36 +275,85 @@ export const projectDetails = [
       {
         "image": "/projects/scraply.webp",
         "captions": {
-          "tr": "Scraply mağaza görseli — repodaki güncel tanıtım grafiği.",
-          "en": "Scraply store graphic — the current promo graphic from the repository.",
-          "de": "Scraply-Store-Grafik — aktuelle Promo-Grafik aus dem Repository."
+          "tr": "Scraply mobil uygulamasından kitaplık, defter sayfası ve hayal panosu ekranları.",
+          "en": "Library, notebook page and vision board screens from the Scraply mobile app.",
+          "de": "Bibliothek, Notizbuchseite und Vision Board aus der Scraply-App."
+        }
+      },
+      {
+        "image": "/projects/scraply-web-home.webp",
+        "captions": {
+          "tr": "Web tanıtım sayfası: “Defterin yeniden kâğıtta”.",
+          "en": "Web landing page: “your notebook, back on paper”.",
+          "de": "Web-Startseite: „dein Notizbuch, wieder auf Papier“."
+        }
+      },
+      {
+        "image": "/projects/scraply-web-features.webp",
+        "captions": {
+          "tr": "Web tanıtım sayfasındaki özellikler: sayfalar, çıkartmalar, hayal panosu, gizlilik, eşitleme ve dil.",
+          "en": "Web landing features: pages, stickers, vision board, privacy, sync and language.",
+          "de": "Funktionen der Web-Startseite: Seiten, Sticker, Vision Board, Datenschutz, Sync und Sprache."
+        }
+      },
+      {
+        "image": "/projects/scraply-onboarding.webp",
+        "captions": {
+          "tr": "Mobil karşılama ekranı ve dil seçimi.",
+          "en": "Mobile onboarding with language switch.",
+          "de": "Mobiles Onboarding mit Sprachwahl."
         }
       },
       {
         "image": "/projects/scraply-library.webp",
         "captions": {
-          "tr": "Mobil defter kitaplığı ve 250 MB depolama göstergesi.",
-          "en": "Mobile notebook library with the 250 MB storage meter.",
-          "de": "Mobile Notizbuchbibliothek mit 250-MB-Speicheranzeige."
+          "tr": "Raf görünümünde defter kitaplığı ve 250 MB depolama göstergesi.",
+          "en": "Notebook library on a shelf with the 250 MB storage meter.",
+          "de": "Notizbuchbibliothek im Regal mit 250-MB-Speicheranzeige."
         }
       },
       {
         "image": "/projects/scraply-page.webp",
         "captions": {
-          "tr": "Defter sayfası: çizgili kâğıt, yapışkan not, fotoğraf, çıkartma ve çizim araçları.",
-          "en": "Notebook page: lined paper, sticky note, and photo, sticker and drawing tools.",
-          "de": "Notizbuchseite: liniertes Papier, Haftnotiz sowie Foto-, Sticker- und Zeichenwerkzeuge."
+          "tr": "Defter sayfası: fotoğraflar, çıkartmalar, yapışkan not ve el yazısı metin.",
+          "en": "Notebook page with photos, stickers, a sticky note and handwritten text.",
+          "de": "Notizbuchseite mit Fotos, Stickern, Haftnotiz und Handschrift."
         }
       },
       {
-        "image": "/projects/scraply-library-dark.webp",
+        "image": "/projects/scraply-habits.webp",
         "captions": {
-          "tr": "Kitaplığın karanlık tema görünümü.",
-          "en": "The library in dark theme.",
-          "de": "Die Bibliothek im dunklen Design."
+          "tr": "Alışkanlık takibi şablonu.",
+          "en": "Habit tracker template.",
+          "de": "Vorlage für Gewohnheitstracker."
+        }
+      },
+      {
+        "image": "/projects/scraply-mood.webp",
+        "captions": {
+          "tr": "Ruh hali takibi şablonu.",
+          "en": "Mood tracker template.",
+          "de": "Vorlage für Stimmungstracker."
+        }
+      },
+      {
+        "image": "/projects/scraply-vision-board.webp",
+        "captions": {
+          "tr": "Mantar panoda hayal panosu ve hedef kartları.",
+          "en": "Vision board with goal cards on cork.",
+          "de": "Vision Board mit Zielkarten auf Kork."
+        }
+      },
+      {
+        "image": "/projects/scraply-drawing.webp",
+        "captions": {
+          "tr": "Parmakla çizim sayfası.",
+          "en": "Finger drawing page.",
+          "de": "Seite mit Fingerzeichnung."
         }
       }
     ],
+
     "stack": [
       "Next.js",
       "TypeScript",
