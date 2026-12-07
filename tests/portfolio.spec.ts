@@ -271,7 +271,7 @@ test('links, local assets and static language metadata are valid', async ({ page
   }
   await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toHaveAttribute('href', 'https://github.com/melisau');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true }).first()).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//);
-  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/luma.png', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
+  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/luma.png', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply.webp', '/projects/scraply-library.webp', '/projects/scraply-page.webp', '/projects/scraply-library-dark.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
     const response = await request.get(url);
     expect(response.ok(), url).toBe(true);
     expect(response.headers()['content-type'], url).toMatch(/^image\//);

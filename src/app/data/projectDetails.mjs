@@ -270,7 +270,41 @@ export const projectDetails = [
   {
     "slug": "pin-paper-journal",
     "title": "Scraply",
-    "image": "/projects/journal.png",
+    "image": "/projects/scraply.webp",
+    "gallery": [
+      {
+        "image": "/projects/scraply.webp",
+        "captions": {
+          "tr": "Scraply mağaza görseli — repodaki güncel tanıtım grafiği.",
+          "en": "Scraply store graphic — the current promo graphic from the repository.",
+          "de": "Scraply-Store-Grafik — aktuelle Promo-Grafik aus dem Repository."
+        }
+      },
+      {
+        "image": "/projects/scraply-library.webp",
+        "captions": {
+          "tr": "Mobil defter kitaplığı ve 250 MB depolama göstergesi.",
+          "en": "Mobile notebook library with the 250 MB storage meter.",
+          "de": "Mobile Notizbuchbibliothek mit 250-MB-Speicheranzeige."
+        }
+      },
+      {
+        "image": "/projects/scraply-page.webp",
+        "captions": {
+          "tr": "Defter sayfası: çizgili kâğıt, yapışkan not, fotoğraf, çıkartma ve çizim araçları.",
+          "en": "Notebook page: lined paper, sticky note, and photo, sticker and drawing tools.",
+          "de": "Notizbuchseite: liniertes Papier, Haftnotiz sowie Foto-, Sticker- und Zeichenwerkzeuge."
+        }
+      },
+      {
+        "image": "/projects/scraply-library-dark.webp",
+        "captions": {
+          "tr": "Kitaplığın karanlık tema görünümü.",
+          "en": "The library in dark theme.",
+          "de": "Die Bibliothek im dunklen Design."
+        }
+      }
+    ],
     "stack": [
       "Next.js",
       "TypeScript",
@@ -336,7 +370,7 @@ export const projectDetails = [
           "Birden fazla sekmeden eski kayıt: yerel sürüm denetimi eski revizyonu reddeder ve sekme taslaklarını ayırır."
         ],
         "limits": "README’ye göre ilk güvenlik uygulamasıdır ve hassas veriler için bağımsız güvenlik incelemesi gerekir. Mobil uygulama mağazada yayınlanmış olarak sunulmaz; web ve mobil uyumluluğu ortak sözleşme ve şifreleme testleriyle korunur.",
-        "caption": "Scraply tasarım önizlemesi"
+        "caption": "Scraply mağaza görseli"
       },
       "en": {
         "tagline": "A Pinterest-inspired digital bullet journal, encrypted the same way on web and mobile.",
@@ -368,7 +402,7 @@ export const projectDetails = [
           "Stale saves from multiple tabs: local revision checks reject old writes and isolate tab drafts."
         ],
         "limits": "The README describes this as an initial security implementation that needs independent review before handling highly sensitive data. The mobile app is not presented as a store release; web/mobile compatibility is guarded by a shared contract and crypto tests.",
-        "caption": "Scraply design preview"
+        "caption": "Scraply store graphic"
       },
       "de": {
         "tagline": "Ein von Pinterest inspiriertes digitales Bullet Journal, auf Web und Mobilgerät gleich verschlüsselt.",
@@ -400,7 +434,7 @@ export const projectDetails = [
           "Veraltete Speicherungen aus mehreren Tabs: lokale Revisionsprüfung und getrennte Entwürfe verhindern Überschreiben."
         ],
         "limits": "Laut README eine erste Sicherheitsimplementierung, die vor sensiblen Daten unabhängig geprüft werden sollte. Die mobile App wird nicht als Store-Veröffentlichung dargestellt; Web/Mobil-Kompatibilität sichern ein gemeinsamer Vertrag und Krypto-Tests.",
-        "caption": "Scraply-Designvorschau"
+        "caption": "Scraply-Store-Grafik"
       }
     },
     "sourceRevisions": {

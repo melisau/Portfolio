@@ -109,7 +109,8 @@ export const projects: Project[] = [
     technologies: ["Next.js","TypeScript","Flutter","Supabase","Web Crypto"],
     year: "Personal Project",
     accent: "#9a5c67",
-    image: "/projects/journal.png",
+    image: "/projects/scraply.webp",
+    imageFit: "contain",
     sourceUrl: "https://github.com/melisau/pin-paper-journal",
   },
   {
