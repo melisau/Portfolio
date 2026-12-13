@@ -209,11 +209,11 @@ test('reduced motion shows a full static phrase without a cursor', async ({ page
 
 test('broken portrait and project images have localized fallbacks', async ({ page }) => {
   await page.route('**/profile.webp', route => route.abort());
-  await page.route('**/projects/luma.png', route => route.abort());
+  await page.route('**/projects/liora.webp', route => route.abort());
   await page.goto('/en/');
   await expect(page.locator('.portrait-frame .image-fallback')).toHaveAttribute('aria-label', /Portrait of Melisa Uyar.*Image unavailable/);
   await page.locator('.project-card').first().scrollIntoViewIfNeeded();
-  await expect(page.locator('.project-card').first().locator('.image-fallback')).toHaveAttribute('aria-label', /Luma.*Image unavailable/);
+  await expect(page.locator('.project-card').first().locator('.image-fallback')).toHaveAttribute('aria-label', /Liora.*Image unavailable/);
   await page.locator('select').selectOption('de');
   await expect(page.locator('.portrait-frame .image-fallback')).toHaveAttribute('aria-label', /Porträt.*Bild nicht verfügbar/);
 });
@@ -271,7 +271,7 @@ test('links, local assets and static language metadata are valid', async ({ page
   }
   await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toHaveAttribute('href', 'https://github.com/melisau');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true }).first()).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//);
-  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/luma.png', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply.webp', '/projects/scraply-web-home.webp', '/projects/scraply-web-features.webp', '/projects/scraply-onboarding.webp', '/projects/scraply-library.webp', '/projects/scraply-page.webp', '/projects/scraply-habits.webp', '/projects/scraply-mood.webp', '/projects/scraply-vision-board.webp', '/projects/scraply-drawing.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
+  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/liora.webp', '/projects/liora-how-it-works.webp', '/projects/liora-features.webp', '/projects/liora-moments.webp', '/projects/liora-mobile.webp', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply.webp', '/projects/scraply-web-home.webp', '/projects/scraply-web-features.webp', '/projects/scraply-onboarding.webp', '/projects/scraply-library.webp', '/projects/scraply-page.webp', '/projects/scraply-habits.webp', '/projects/scraply-mood.webp', '/projects/scraply-vision-board.webp', '/projects/scraply-drawing.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
     const response = await request.get(url);
     expect(response.ok(), url).toBe(true);
     expect(response.headers()['content-type'], url).toMatch(/^image\//);
@@ -350,14 +350,14 @@ test('card opens details, language keeps the project, zoom dialog supports Escap
   await page.goto('/en/');
   await page.locator('.project-card').first().locator('.project-detail-link').click();
   await expect(page).toHaveURL(/\/en\/projects\/luma\/$/);
-  await expect(page.locator('h1')).toHaveText('Luma');
+  await expect(page.locator('h1')).toHaveText('Liora');
   await page.screenshot({ path: testInfo.outputPath('project-detail.png') });
   await page.locator('select').selectOption('de');
   await expect(page).toHaveURL(/\/de\/projects\/luma\/$/);
   await expect(page.locator('#detail-purpose h2')).toHaveText(detailLabels.de.purpose);
   await page.reload();
-  await expect(page.locator('h1')).toHaveText('Luma');
-  const zoom = page.locator('.detail-media-button');
+  await expect(page.locator('h1')).toHaveText('Liora');
+  const zoom = page.locator('.detail-media-button').first();
   await zoom.click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('button', { name: detailLabels.de.close })).toBeFocused();

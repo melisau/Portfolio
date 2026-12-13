@@ -2,8 +2,50 @@
 export const projectDetails = [
   {
     "slug": "luma",
-    "title": "Luma",
-    "image": "/projects/luma.png",
+    "title": "Liora",
+    "image": "/projects/liora.webp",
+    "gallery": [
+      {
+        "image": "/projects/liora.webp",
+        "captions": {
+          "tr": "Liora tanıtım sayfası: “Her kutlama kişisel bir dokunuşla başlar.”",
+          "en": "Liora landing page: “every celebration begins with something personal”.",
+          "de": "Liora-Startseite: „jede Feier beginnt mit etwas Persönlichem“."
+        }
+      },
+      {
+        "image": "/projects/liora-how-it-works.webp",
+        "captions": {
+          "tr": "Nasıl çalışır: davetiyeyi kişiselleştir, bağlantıyı paylaş, yanıtları tek panelde topla.",
+          "en": "How it works: personalise the invitation, share one link, collect replies in one panel.",
+          "de": "So funktioniert es: Einladung gestalten, Link teilen, Antworten in einem Panel sammeln."
+        }
+      },
+      {
+        "image": "/projects/liora-features.webp",
+        "captions": {
+          "tr": "Kişiye özel bağlantı, açılma takibi, masa QR kodu ile fotoğraf ve slayt gösterisi.",
+          "en": "Personal guest links, open tracking, table QR photo sharing and slideshow.",
+          "de": "Persönliche Gastlinks, Öffnungsstatus, Fotoupload per Tisch-QR und Diashow."
+        }
+      },
+      {
+        "image": "/projects/liora-moments.webp",
+        "captions": {
+          "tr": "Etkinlik türü ve renk seçimiyle davetiye önizlemesi.",
+          "en": "Invitation preview with event type and colour choice.",
+          "de": "Einladungsvorschau mit Anlass- und Farbauswahl."
+        }
+      },
+      {
+        "image": "/projects/liora-mobile.webp",
+        "captions": {
+          "tr": "390 px mobil görünüm.",
+          "en": "390 px mobile view.",
+          "de": "Mobile Ansicht mit 390 px."
+        }
+      }
+    ],
     "stack": [
       "JavaScript",
       "FastAPI",
@@ -61,7 +103,7 @@ export const projectDetails = [
           "Saklama süresi dolan anılar: başarısız dosya silmelerinin kayıtları yeniden deneme için tutulur; PostgreSQL satır kilitleri çoklu worker işlemlerini koordine eder."
         ],
         "limits": "Kaynak ve kod incelemesi yapıldı; canlı hizmet kapasitesi veya üretimde SMTP teslimatı bu portfolyo güncellemesinde test edilmedi.",
-        "caption": "Luma giriş ekranı"
+        "caption": "Liora giriş ekranı"
       },
       "en": {
         "tagline": "An event platform spanning visual invitation design, RSVPs and private shared memories.",
@@ -90,7 +132,7 @@ export const projectDetails = [
           "Expiring memories: failed storage deletions retain their records for retry, while PostgreSQL row locks coordinate multiple workers."
         ],
         "limits": "Reviewed against documentation and code; this portfolio update does not test live capacity or production SMTP delivery.",
-        "caption": "Luma landing screen"
+        "caption": "Liora landing screen"
       },
       "de": {
         "tagline": "Eine Eventplattform von der visuellen Einladung bis zu Zusagen und privaten Erinnerungen.",
@@ -119,7 +161,7 @@ export const projectDetails = [
           "Abgelaufene Erinnerungen: fehlgeschlagene Dateilöschungen bleiben erneut ausführbar; PostgreSQL-Zeilensperren koordinieren mehrere Worker."
         ],
         "limits": "Dokumentation und Code wurden geprüft; Live-Kapazität und SMTP-Zustellung wurden hier nicht getestet.",
-        "caption": "Luma-Startseite"
+        "caption": "Liora-Startseite"
       }
     },
     "sourceRevisions": {
