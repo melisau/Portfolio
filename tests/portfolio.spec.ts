@@ -271,7 +271,7 @@ test('links, local assets and static language metadata are valid', async ({ page
   }
   await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toHaveAttribute('href', 'https://github.com/melisau');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true }).first()).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//);
-  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/luma.png', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
+  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/luma.png', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply-landing.webp', '/projects/scraply-landing-phone.webp', '/projects/scraply-how-it-works.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/navilo.svg']) {
     const response = await request.get(url);
     expect(response.ok(), url).toBe(true);
     expect(response.headers()['content-type'], url).toMatch(/^image\//);
@@ -326,7 +326,7 @@ test('reviewed project content retains current features and source revisions in 
   };
   for (const [slug, patterns] of Object.entries(highlights)) {
     const project = projectDetails.find(item => item.slug === slug)!;
-    expect(project.reviewedAt).toBe(({ 'budget-buddy': '2026-11-16', 'pin-paper-journal': '2026-12-06' } as Record<string, string>)[slug] ?? '2026-10-21');
+    expect(project.reviewedAt).toBe(({ 'budget-buddy': '2026-11-16', 'pin-paper-journal': '2026-12-15' } as Record<string, string>)[slug] ?? '2026-10-21');
     expect(Object.values(project.sourceRevisions ?? {}).length).toBeGreaterThan(0);
     for (const revision of Object.values(project.sourceRevisions ?? {})) expect(revision).toMatch(/^[a-f0-9]{40}$/);
     expect(project.sources.length).toBeGreaterThanOrEqual(2);
