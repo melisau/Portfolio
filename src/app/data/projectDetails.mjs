@@ -270,7 +270,34 @@ export const projectDetails = [
   {
     "slug": "pin-paper-journal",
     "title": "Scraply",
-    "image": "/projects/journal.png",
+    "image": "/projects/scraply-landing.webp",
+    "liveUrl": "https://scraply.melisauyar.com/",
+    "gallery": [
+      {
+        "image": "/projects/scraply-landing.webp",
+        "captions": {
+          "tr": "Canlı açılış sayfası: raftaki defterlerden biri açılıp bir anı kartı gösteriyor — scraply.melisauyar.com ekran görüntüsü, 15 Aralık 2026.",
+          "en": "Live landing page: one of the shelf journals opens to show a memory card — screenshot of scraply.melisauyar.com, 15 December 2026.",
+          "de": "Live-Startseite: Ein Journal im Regal öffnet sich und zeigt eine Erinnerungskarte — Aufnahme von scraply.melisauyar.com, 15. Dezember 2026."
+        }
+      },
+      {
+        "image": "/projects/scraply-landing-phone.webp",
+        "captions": {
+          "tr": "Aynı sayfanın telefon görünümü — scraply.melisauyar.com ekran görüntüsü.",
+          "en": "The same page on a phone-sized screen — screenshot of scraply.melisauyar.com.",
+          "de": "Dieselbe Seite auf einem Smartphone-Bildschirm — Aufnahme von scraply.melisauyar.com."
+        }
+      },
+      {
+        "image": "/projects/scraply-how-it-works.webp",
+        "captions": {
+          "tr": "Nasıl çalışır adımları ve gizliliği sade bir dille anlatan bölüm — scraply.melisauyar.com ekran görüntüsü.",
+          "en": "How-it-works steps and the plain-language privacy section — screenshot of scraply.melisauyar.com.",
+          "de": "„So funktioniert’s“ und der Datenschutz in einfachen Worten — Aufnahme von scraply.melisauyar.com."
+        }
+      }
+    ],
     "stack": [
       "Next.js",
       "TypeScript",
@@ -287,15 +314,19 @@ export const projectDetails = [
       },
       {
         "label": "Encrypted media",
-        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/lib/asset-repository.ts"
+        "url": "https://github.com/melisau/pin-paper-journal/blob/0962c8064032678f1a7a1e6130e3c09711acac31/lib/asset-repository.ts"
       },
       {
         "label": "Encrypted drafts",
-        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/lib/cloud-drafts.ts"
+        "url": "https://github.com/melisau/pin-paper-journal/blob/0962c8064032678f1a7a1e6130e3c09711acac31/lib/cloud-drafts.ts"
+      },
+      {
+        "label": "Versioned sync",
+        "url": "https://github.com/melisau/pin-paper-journal/blob/0962c8064032678f1a7a1e6130e3c09711acac31/supabase/migrations/011_delta_page_sync.sql"
       },
       {
         "label": "Mobile app",
-        "url": "https://github.com/melisau/pin-paper-journal/blob/059f9956d809d1f935ae0cde08ada2c5523d8275/mobile/README.md"
+        "url": "https://github.com/melisau/pin-paper-journal/blob/0962c8064032678f1a7a1e6130e3c09711acac31/mobile/README.md"
       }
     ],
     "links": [
@@ -304,109 +335,115 @@ export const projectDetails = [
         "url": "https://github.com/melisau/pin-paper-journal"
       }
     ],
-    "reviewedAt": "2026-12-06",
+    "reviewedAt": "2026-12-15",
     "copy": {
       "tr": {
-        "tagline": "Pinterest esintili, web ve mobilde aynı şifrelemeyle çalışan dijital bullet journal.",
+        "tagline": "Anıların için küçük bir yuva: web'de yayında, yakında Google Play'de olacak uçtan uca şifreli dijital günlük.",
         "problem": "Görsel günlüklerin kişisel içerikleri kolay düzenlemesi kadar, hesabın ve saklanan verinin sınırlarını koruması da önemli.",
-        "goal": "Çok sayfalı görsel günlük düzenini; hesaplara özel veri, tarayıcıda şifrelenen medya, kurtarma ve yerel taslak korumasıyla birleştirmek.",
+        "goal": "Kâğıt defter hissi veren çok sayfalı günlüğü; hesaplara özel veri, cihazda şifrelenen içerik, kurtarma ve yerel taslak korumasıyla web'de ve telefonda aynı şekilde sunmak.",
         "role": "Full-stack geliştirme",
-        "scope": "Bireysel full-stack proje: Next.js web uygulaması ve aynı Supabase hesabı ile şifrelemeyi kullanan Flutter Android/iOS uygulaması; görsel defter editörü, metin ve medya şifreleme, defter kilitleri, yedek/kurtarma.",
+        "scope": "Bireysel full-stack proje: scraply.melisauyar.com'da yayında olan Next.js web uygulaması ve aynı Supabase hesabıyla aynı şifrelemeyi kullanan, Google Play'e hazırlanan Flutter Android uygulaması; görsel defter editörü, vizyon panosu, metin ve medya şifreleme, kurtarma kodu, yedek ve hesap silme.",
         "features": [
-          "Çok sayfalı defterler, fotoğraf, sticker, çizim, kâğıt stilleri ve planlayıcı şablonları",
-          "Supabase Auth, e-posta doğrulama, parola kurtarma ve sahip bazlı PostgreSQL RLS",
-          "Metin, fotoğraf ve çizim verisini yüklemeden önce AES-256-GCM ile şifreleme",
-          "Şifreli IndexedDB medya önbelleği ve şifreli bekleyen bulut taslakları",
-          "Kurtarma koduyla ana anahtarı açma; parola değişiminde aynı içeriğe erişimi koruma",
-          "Fotoğraf sıkıştırma, görünür sayfa medyasını yükleme ve parolalı defter yedeği",
-          "Türkçe/İngilizce arayüz (Türkçe tarayıcıda otomatik Türkçe), mobil defter kitaplığı ve okuma modu",
-          "Flutter mobil uygulama: aynı hesap ve uçtan uca şifreleme, web formatıyla uyumlu kalem çizimi"
+          "Deri ve keten kapaklı defter rafı; çizgili, noktalı ve kareli sayfalar, fotoğraf, sticker, washi bant ve kalem çizimi",
+          "Gün, hafta, alışkanlık ve ruh hali şablonları; hedef kartları, kolaj düzenleri ve olumlamalarla mantar pano vizyon panosu",
+          "Metin, fotoğraf ve çizimleri yüklemeden önce cihazda AES-256-GCM ile şifreleme; Supabase Auth ve sahip bazlı PostgreSQL RLS",
+          "Şifreli IndexedDB medya önbelleği, şifreli bekleyen taslaklar ve yalnızca değişen sayfaları gönderen sürüm kontrollü eşitleme",
+          "26 karakterlik kurtarma kodu: ilk defter oluşunca bir kez istenir, “sonra hatırlat” seçeneği vardır; parola değişse de içerik açılır",
+          "Parolalı defter yedeği; hesabı ve tüm verileri web'den ya da uygulamadan silme",
+          "Sunucuda render edilen açılış sayfası (/ ve /tr), SEO metadata, JSON-LD ve site haritası; Türkçe/İngilizce arayüz, sistemi izleyen açık/koyu tema",
+          "Flutter Android uygulaması: aynı hesap ve uçtan uca şifreleme, defterlerden ayrı vizyon panosu, basılı tutup sürükleme ve web formatıyla uyumlu kalem çizimi"
         ],
-        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / özel Storage. Metin ve medya tarayıcıda Web Crypto ile şifrelenir; IndexedDB şifreli medya önbelleği tutar. Yerel geliştirmedeki sürümlü SQL snapshot/RPC akışı, kaydı beklenen defter revizyonuyla aynı transaction içinde karşılaştırır.",
+        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / özel Storage. Metin ve medya tarayıcıda Web Crypto ile, Android uygulamasında aynı formatla şifrelenir; IndexedDB şifreli medya önbelleği tutar. Kayıt RPC'si defter satırını kilitleyip beklenen revizyonu aynı transaction içinde denetler; sonraki kayıtlarda yalnızca değişen şifreli sayfalar ve sayfa sırası gönderilir.",
         "decisions": [
           "Her şifreli değer yeni 96-bit IV kullanır; parola sarma anahtarı rastgele salt ve 600.000 PBKDF2-HMAC-SHA-256 yinelemesiyle türetilir.",
-          "Kurtarma kodunun açık biçimi sunucuda tutulmaz; parola değişiminde içerik anahtarı değil sarılmış kopyası yenilenir.",
+          "Kurtarma kodu 130 rastgele bitlik, I, L, O ve U harflerini içermeyen 26 karakterlik Crockford base32 metnidir; açık biçimi sunucuda tutulmaz.",
+          "Parola değişiminde içerik anahtarı değil, sarılmış kopyası yenilenir.",
           "Çizimler en fazla 1600 px / 512 KiB şeffaf WebP olarak şifreli sayfa verisinde saklanır; hesap başına 250 MiB kota sayfa ve dosyaları birlikte sınırlar.",
-          "Medya indirme sonrası tarayıcıda çözülür; önbellek ve bekleyen taslaklar açık metin yerine şifreli tutulur.",
-          "Yerel eşitleme geliştirmesinde çakışma otomatik ezilmez; taslak yeni anahtarla ayrı deftere kurtarılır."
+          "Eşitlemede çakışma otomatik ezilmez; taslak yeni anahtarla ayrı deftere kurtarılır.",
+          "Hesap silme önce şifreli defterleri ve Storage dosyalarını temizler, ardından Auth kullanıcısını kaldırır."
         ],
         "challenges": [
           "Metin dışında medyayı korumak: dosya ve metadata ayrı şifrelenir; çözülmüş object URL’leri kullanım sonunda temizlenir.",
-          "Kesintide taslağı kaybetmemek: senkronize edilmemiş içerik şifreli saklanır.",
-          "Birden fazla sekmeden eski kayıt: yerel sürüm denetimi eski revizyonu reddeder ve sekme taslaklarını ayırır."
+          "Kesintide taslağı kaybetmemek: senkronize edilmemiş içerik cihazda yerel olarak şifreli saklanır.",
+          "Birden fazla sekmeden eski kayıt: sürüm denetimi eski revizyonu reddeder ve sekme taslaklarını ayırır.",
+          "Web ve telefonun aynı defteri açması: iki istemci ortak bir sözleşme ve şifreleme test verileriyle aynı formatı korur."
         ],
-        "limits": "README’ye göre ilk güvenlik uygulamasıdır ve hassas veriler için bağımsız güvenlik incelemesi gerekir. Mobil uygulama mağazada yayınlanmış olarak sunulmaz; web ve mobil uyumluluğu ortak sözleşme ve şifreleme testleriyle korunur.",
-        "caption": "Scraply tasarım önizlemesi"
+        "limits": "README’ye göre ilk güvenlik uygulamasıdır ve hassas veriler için bağımsız güvenlik incelemesi gerekir. Android uygulaması mağazada yayınlanmış olarak sunulmaz; site “Yakında Google Play'de” diyor. Web ve mobil uyumluluğu ortak sözleşme ve şifreleme testleriyle korunur.",
+        "caption": "Canlı açılış sayfası — scraply.melisauyar.com ekran görüntüsü, 15 Aralık 2026"
       },
       "en": {
-        "tagline": "A Pinterest-inspired digital bullet journal, encrypted the same way on web and mobile.",
+        "tagline": "A little home for your memories: an end-to-end encrypted digital journal, live on the web and coming soon to Google Play.",
         "problem": "A visual journal needs both flexible creative editing and clear boundaries around accounts and stored personal content.",
-        "goal": "Combine multi-page visual journaling with owner-only data, browser-encrypted media, recovery and local draft protection.",
+        "goal": "Offer a multi-page journal with the feel of paper, the same on web and phone, with owner-only data, on-device encryption, recovery and local draft protection.",
         "role": "Full-stack development",
-        "scope": "Personal full-stack project: a Next.js web app and a Flutter Android/iOS app sharing the same Supabase account and encryption; visual notebook editor, text/media encryption, journal locks, backup and recovery.",
+        "scope": "Personal full-stack project: a Next.js web app live at scraply.melisauyar.com and a Flutter Android app being prepared for Google Play, sharing the same Supabase account and encryption; visual notebook editor, vision board, text/media encryption, recovery code, backups and account deletion.",
         "features": [
-          "Multi-page notebooks, photos, stickers, drawings, paper styles and planner templates",
-          "Supabase Auth, email verification, password recovery and owner-scoped PostgreSQL RLS",
-          "AES-256-GCM encryption of text, photos and drawings before upload",
-          "Encrypted IndexedDB media cache and encrypted pending cloud drafts",
-          "Recovery-code access to the master key, preserving content through password changes",
-          "Photo compression, visible-page media loading and password-protected notebook backups",
-          "Turkish/English interface (Turkish picked automatically for Turkish browsers), mobile notebook library and reading mode",
-          "Flutter mobile app with the same account and end-to-end encryption, plus pen drawing compatible with the web format"
+          "A shelf of leather and linen journals; lined, dotted and grid pages, photos, stickers, washi tape and pen drawing",
+          "Day, week, habit and mood templates; a cork-board vision board with goal cards, collage layouts and affirmations",
+          "AES-256-GCM encryption of text, photos and drawings on the device before upload; Supabase Auth and owner-scoped PostgreSQL RLS",
+          "Encrypted IndexedDB media cache, encrypted pending drafts and versioned sync that sends only changed pages",
+          "26-character recovery code, asked for once the first journal exists, with a “remind me later” option; content survives password changes",
+          "Password-protected journal backups; delete the account and all data from the web or the app",
+          "Server-rendered landing page (/ and /tr) with SEO metadata, JSON-LD and sitemap; Turkish/English interface and light/dark theme that follows the system",
+          "Flutter Android app with the same account and end-to-end encryption, a standalone vision board, hold-and-drag editing and pen drawing compatible with the web format"
         ],
-        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / private Storage. Web Crypto encrypts text and media in the browser; IndexedDB stores encrypted media caches. The locally developed versioned SQL snapshot/RPC flow checks the expected notebook revision within the write transaction.",
+        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / private Storage. Text and media are encrypted with Web Crypto in the browser and in the same format in the Android app; IndexedDB stores encrypted media caches. The save RPC locks the journal row and checks the expected revision in the same transaction; later saves send only the changed encrypted pages plus the page order.",
         "decisions": [
           "Each encrypted value uses a fresh 96-bit IV; wrapping keys use a random salt and 600,000 PBKDF2-HMAC-SHA-256 iterations.",
-          "Readable recovery codes are not stored on the server; password changes replace the wrapped key, not the content key.",
+          "The recovery code is 26 Crockford base32 characters (130 random bits, no I, L, O or U); its readable form is never stored on the server.",
+          "Password changes replace the wrapped key, not the content key.",
           "Drawings are stored as transparent WebP (max 1600 px / 512 KiB) inside the encrypted page payload; a 250 MiB per-account allowance covers pages and files together.",
-          "Media is decrypted after download; cached media and pending drafts stay encrypted rather than plaintext.",
-          "Local sync work rejects conflicting overwrites and recovers drafts into a separate notebook with a new key."
+          "Sync never overwrites a conflict; the draft is recovered into a separate journal with a new key.",
+          "Account deletion first removes encrypted journals and Storage files, then the Auth user."
         ],
         "challenges": [
           "Protecting media as well as text: files and metadata are encrypted separately, and decrypted object URLs are cleaned up after use.",
-          "Preserving interrupted edits: unsynced drafts stay encrypted.",
-          "Stale saves from multiple tabs: local revision checks reject old writes and isolate tab drafts."
+          "Preserving interrupted edits: unsynced drafts stay encrypted in local storage on the device.",
+          "Stale saves from multiple tabs: revision checks reject old writes and isolate tab drafts.",
+          "Opening the same journal on web and phone: both clients follow a shared contract and shared crypto test fixtures."
         ],
-        "limits": "The README describes this as an initial security implementation that needs independent review before handling highly sensitive data. The mobile app is not presented as a store release; web/mobile compatibility is guarded by a shared contract and crypto tests.",
-        "caption": "Scraply design preview"
+        "limits": "The README describes this as an initial security implementation that needs independent review before handling highly sensitive data. The Android app is not presented as a store release; the site says it is coming soon to Google Play. Web/mobile compatibility is guarded by a shared contract and crypto tests.",
+        "caption": "Live landing page — screenshot of scraply.melisauyar.com, 15 December 2026"
       },
       "de": {
-        "tagline": "Ein von Pinterest inspiriertes digitales Bullet Journal, auf Web und Mobilgerät gleich verschlüsselt.",
+        "tagline": "Ein kleines Zuhause für Erinnerungen: ein Ende-zu-Ende-verschlüsseltes digitales Journal, live im Web und bald bei Google Play.",
         "problem": "Ein visuelles Tagebuch benötigt flexible Gestaltung und klare Grenzen für Konten und persönliche Inhalte.",
-        "goal": "Mehrseitige visuelle Tagebücher mit kontoeigenen Daten, im Browser verschlüsselten Medien, Wiederherstellung und lokalen Entwürfen verbinden.",
+        "goal": "Ein mehrseitiges Journal mit Papiergefühl auf Web und Smartphone gleich anbieten: kontoeigene Daten, Verschlüsselung auf dem Gerät, Wiederherstellung und Schutz lokaler Entwürfe.",
         "role": "Full-Stack-Entwicklung",
-        "scope": "Persönliches Full-Stack-Projekt: Next.js-Web-App und Flutter-App für Android/iOS mit demselben Supabase-Konto und derselben Verschlüsselung; visueller Editor, Text-/Medienverschlüsselung, Journal-Sperren, Sicherung und Wiederherstellung.",
+        "scope": "Persönliches Full-Stack-Projekt: Next.js-Web-App, live unter scraply.melisauyar.com, und eine Flutter-App für Android in Vorbereitung für Google Play, mit demselben Supabase-Konto und derselben Verschlüsselung; visueller Editor, Vision Board, Text-/Medienverschlüsselung, Wiederherstellungscode, Sicherungen und Kontolöschung.",
         "features": [
-          "Mehrseitige Notizbücher, Fotos, Sticker, Zeichnungen, Papierstile und Planervorlagen",
-          "Supabase Auth, E-Mail-Bestätigung, Passwortwiederherstellung und kontobezogenes PostgreSQL RLS",
-          "AES-256-GCM-Verschlüsselung von Texten, Fotos und Zeichnungen vor dem Upload",
-          "Verschlüsselter IndexedDB-Mediencache und verschlüsselte ausstehende Cloud-Entwürfe",
-          "Hauptschlüssel per Wiederherstellungscode öffnen und Inhalte bei Passwortänderung erhalten",
-          "Fotokompression, Medienladen für sichtbare Seiten und passwortgeschützte Sicherungen",
-          "Türkische/englische Oberfläche (Türkisch automatisch bei türkischem Browser), mobile Notizbuchbibliothek und Lesemodus",
-          "Flutter-App mit demselben Konto und Ende-zu-Ende-Verschlüsselung sowie zum Web kompatiblem Stiftzeichnen"
+          "Ein Regal mit Leder- und Leinen-Journalen; linierte, gepunktete und karierte Seiten, Fotos, Sticker, Washi-Tape und Stiftzeichnungen",
+          "Vorlagen für Tag, Woche, Gewohnheiten und Stimmung; ein Vision Board auf Kork mit Zielkarten, Collagen und Affirmationen",
+          "AES-256-GCM-Verschlüsselung von Texten, Fotos und Zeichnungen auf dem Gerät vor dem Upload; Supabase Auth und kontobezogenes PostgreSQL RLS",
+          "Verschlüsselter IndexedDB-Mediencache, verschlüsselte ausstehende Entwürfe und versionierte Synchronisierung, die nur geänderte Seiten sendet",
+          "26-stelliger Wiederherstellungscode, abgefragt sobald das erste Journal existiert, mit „Später erinnern“; Inhalte bleiben bei Passwortwechsel lesbar",
+          "Passwortgeschützte Journal-Sicherungen; Konto und alle Daten im Web oder in der App löschen",
+          "Serverseitig gerenderte Startseite (/ und /tr) mit SEO-Metadaten, JSON-LD und Sitemap; Türkisch/Englisch und Hell-/Dunkelmodus nach Systemeinstellung",
+          "Flutter-App für Android mit demselben Konto und Ende-zu-Ende-Verschlüsselung, eigenständigem Vision Board, Halten-und-Ziehen und zum Web kompatiblem Stiftzeichnen"
         ],
-        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / privater Storage. Web Crypto verschlüsselt Text und Medien im Browser; IndexedDB speichert verschlüsselte Medien. Der lokal entwickelte versionierte SQL-Snapshot/RPC prüft die erwartete Notizbuchrevision innerhalb der Schreibtransaktion.",
+        "architecture": "Next.js App Router → Supabase Auth / PostgreSQL / privater Storage. Text und Medien werden im Browser mit Web Crypto und in der Android-App im selben Format verschlüsselt; IndexedDB speichert verschlüsselte Medien. Der Speicher-RPC sperrt die Journalzeile und prüft die erwartete Revision in derselben Transaktion; spätere Speicherungen senden nur geänderte verschlüsselte Seiten und die Seitenreihenfolge.",
         "decisions": [
           "Jeder verschlüsselte Wert nutzt einen neuen 96-Bit-IV; Schlüsselableitung erfolgt mit zufälligem Salt und 600.000 PBKDF2-HMAC-SHA-256-Iterationen.",
-          "Lesbare Wiederherstellungscodes werden nicht serverseitig gespeichert; Passwortänderungen erneuern den verpackten Schlüssel, nicht den Inhaltsschlüssel.",
+          "Der Wiederherstellungscode besteht aus 26 Crockford-Base32-Zeichen (130 Zufallsbits, ohne I, L, O und U); lesbar wird er nie serverseitig gespeichert.",
+          "Passwortänderungen erneuern den verpackten Schlüssel, nicht den Inhaltsschlüssel.",
           "Zeichnungen werden als transparentes WebP (max. 1600 px / 512 KiB) in der verschlüsselten Seite gespeichert; 250 MiB pro Konto gelten für Seiten und Dateien zusammen.",
-          "Medien werden nach dem Download entschlüsselt; Cache und ausstehende Entwürfe bleiben verschlüsselt.",
-          "Die lokale Synchronisierung verweigert widersprüchliche Überschreibungen und rettet Entwürfe in ein neues Notizbuch."
+          "Die Synchronisierung überschreibt keine Konflikte; der Entwurf wird mit neuem Schlüssel in ein eigenes Journal gerettet.",
+          "Die Kontolöschung entfernt zuerst verschlüsselte Journale und Storage-Dateien, dann den Auth-Nutzer."
         ],
         "challenges": [
           "Medien ebenso wie Text schützen: Dateien und Metadaten werden separat verschlüsselt, entschlüsselte Object-URLs anschließend freigegeben.",
-          "Unterbrochene Bearbeitung: ungesendete Entwürfe bleiben verschlüsselt.",
-          "Veraltete Speicherungen aus mehreren Tabs: lokale Revisionsprüfung und getrennte Entwürfe verhindern Überschreiben."
+          "Unterbrochene Bearbeitung: ungesendete Entwürfe bleiben lokal auf dem Gerät verschlüsselt.",
+          "Veraltete Speicherungen aus mehreren Tabs: Revisionsprüfung und getrennte Entwürfe verhindern Überschreiben.",
+          "Dasselbe Journal im Web und auf dem Smartphone: Beide Clients folgen einem gemeinsamen Vertrag und gemeinsamen Krypto-Testdaten."
         ],
-        "limits": "Laut README eine erste Sicherheitsimplementierung, die vor sensiblen Daten unabhängig geprüft werden sollte. Die mobile App wird nicht als Store-Veröffentlichung dargestellt; Web/Mobil-Kompatibilität sichern ein gemeinsamer Vertrag und Krypto-Tests.",
-        "caption": "Scraply-Designvorschau"
+        "limits": "Laut README eine erste Sicherheitsimplementierung, die vor sensiblen Daten unabhängig geprüft werden sollte. Die Android-App wird nicht als Store-Veröffentlichung dargestellt; die Website kündigt sie als bald bei Google Play an. Web/Mobil-Kompatibilität sichern ein gemeinsamer Vertrag und Krypto-Tests.",
+        "caption": "Live-Startseite — Aufnahme von scraply.melisauyar.com, 15. Dezember 2026"
       }
     },
     "sourceRevisions": {
-      "pin-paper-journal": "059f9956d809d1f935ae0cde08ada2c5523d8275"
+      "pin-paper-journal": "0962c8064032678f1a7a1e6130e3c09711acac31"
     },
-    "editorialNote": "Renamed to Scraply and reviewed against GitHub main on 2026-12-06. The mobile app is not claimed as a deployed release."
+    "editorialNote": "Renamed to Scraply on 2026-12-06; re-reviewed against GitHub main (0962c80) and the live site scraply.melisauyar.com on 2026-12-15. Images are real screenshots of the live landing page. The Android app is not claimed as a deployed release: the site says it is coming soon to Google Play."
   },
   {
     "slug": "be-a-real-developer",

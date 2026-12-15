@@ -13,7 +13,7 @@
   --muted-foreground: #5b6472;
   --border: rgba(0, 0, 0, 0.08);
   --ring: #007a61;
-  --header: rgba(246, 248, 252, .86);
+  --header: rgba(246, 248, 252, .92);
   --category-frontend: #00e5b0;
   --category-shopify: #96bf48;
   --category-design: #a78bfa;
@@ -41,7 +41,7 @@
   --muted-foreground: #a7afbf;
   --border: rgba(255, 255, 255, 0.07);
   --ring: #00e5b0;
-  --header: rgba(8, 11, 18, .86);
+  --header: rgba(8, 11, 18, .92);
   --grid-line: rgba(0, 229, 176, .045);
 }
 
@@ -74,7 +74,7 @@ img { display: block; max-width: 100%; }
 .container { width: min(1180px, calc(100% - 3rem)); margin-inline: auto; }
 
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid transparent; transition: .25s; }
-.site-header--scrolled { background: var(--header); border-color: var(--line); }
+.site-header--scrolled { background: var(--header); border-color: var(--line); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
 .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
 .logo { font: 800 clamp(1.45rem, 2.2vw, 1.85rem)/.9 'Outfit', sans-serif; letter-spacing: -.075em; }
 .logo span { color: var(--accent); }

@@ -15,6 +15,7 @@ Bu kayıt portfolyo metinlerinin kaynak kontrolüdür; ürünlerin canlı kabul 
 | Rogi | `6ba7f34d9ed6fdf8a64dc16d53fb7f46d54aa849` | README, TASKS ve render.js: hesap/proje/rapor, AST, çok sayfa, güvenli taşıma ve Chromium render |
 | Navilo (14 Kasım 2026'da eklendi) | `300edcb5ab9c55bf6e2f633446802b545873dd1c` | README, NAVILO_PROJE_DURUMU ve HEAD'deki dosyalar: yakalama/inceleme/sonuç akışı, 34 kural grubu, 758 gıda + 918 kozmetik gömülü kayıt, 41 Dart test dosyası. Durum belgesindeki 790 kayıt 15 Ekim sayımıdır; portfolyo HEAD sayımını kullanır. Görsel marka simgesidir, ekran görüntüsü değildir |
 | Budget Buddy (16 Kasım 2026'da güncellendi) | `992f4bf555bccca21c515530aa1061b4723084c1` | README, architecture, supabase-auth-migration ve vds belgeleri: Vinext / Cloudflare Workers yerine VDS üzerinde Docker + Caddy, tekrarlayan işlemler, kategori kuralları, bildirimler, 2FA, şifreli günlük yedek ve korumalı main dalı. Yukarıdaki 21 Ekim satırının yerini alır |
+| Scraply / pin-paper-journal (15 Aralık 2026'da güncellendi) | `0962c8064032678f1a7a1e6130e3c09711acac31` | README, mağaza metinleri, kurtarma kodu, vizyon panosu, sürüm kontrollü ve yalnızca değişen sayfaları gönderen eşitleme, hesap silme; canlı açılış sayfası scraply.melisauyar.com. Görseller gerçek ekran görüntüleridir ([kayıt](scraply-screenshots.md)). Android uygulaması yayın olarak sunulmaz |
 
 GitHub kayıtları `gh api` ile salt okunur alındı. Diğer projelerin çalışma ağaçlarına, veritabanlarına, hesaplarına veya yayınlarına yazılmadı.
 
@@ -28,7 +29,7 @@ GitHub kayıtları `gh api` ile salt okunur alındı. Diğer projelerin çalış
 - Rogi'nin bazı README kapsam satırları TASKS ve koddaki hesap/kalıcı rapor özelliklerinin gerisindedir. Node güvenli taşıması ve kalıcı kota mevcutken Worker taşıma sınırı korunur. Korumalı kişisel demo, herkesin erişebileceği demo gibi linklenmez.
 - Luma aynı commit'te olmasına rağmen önceki portfolyo kaydında özetlenmeyen görsel düzenleyici kapsamı ayrıntılandırıldı. Canlı kapasite ve SMTP ayrıca test edilmedi.
 - Atatürk Arşivi ve genel Shopify kaydında yeni paylaşılabilir kaynak olmadığı için kişisel katkı sınırı, içerik ve inceleme tarihi korunur.
-- İlk içerik güncellemesinde ekran görselleri değiştirilmedi. Sonraki Mitzi görsel çalışmasında ortam görselinin yerini gerçek Unity ekranları aldı; ayrıntılar [görsel kaydındadır](mitzi-screenshots.md). Journal'ın tasarım önizlemesi etiketi korunur.
+- İlk içerik güncellemesinde ekran görselleri değiştirilmedi. Sonraki Mitzi görsel çalışmasında ortam görselinin yerini gerçek Unity ekranları aldı; ayrıntılar [görsel kaydındadır](mitzi-screenshots.md). Journal'ın tasarım önizlemesi 15 Aralık 2026'da canlı sitenin gerçek ekran görüntüleriyle değiştirildi ([kayıt](scraply-screenshots.md)).
 
 ## Doğrulama sınırı
 
