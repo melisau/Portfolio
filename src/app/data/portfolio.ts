@@ -18,7 +18,7 @@ export const profile = {
   summary:
     "React, FastAPI ve PostgreSQL ile arayüzden veritabanına uzanan projeler üzerinde çalışıyorum.",
   about:
-    "Bireysel projelerimde Budget Buddy ile bütçe takibi ve hesap yetkilendirmesi, Luma ile dijital davetiye ve misafir yanıtları, Scraply ile tarayıcı tarafı şifreleme üzerinde çalışıyorum. Bu projelerde React, Next.js, FastAPI, Supabase ve PostgreSQL kullanıyorum.",
+    "Bireysel projelerimde Budget Buddy ile bütçe takibi ve hesap yetkilendirmesi, Liora ile dijital davetiye ve misafir yanıtları, Scraply ile tarayıcı tarafı şifreleme üzerinde çalışıyorum. Bu projelerde React, Next.js, FastAPI, Supabase ve PostgreSQL kullanıyorum.",
   email: "melisauyar5225@gmail.com",
   phone: "+90 537 428 00 11",
   location: "Muğla, Türkiye",
@@ -79,15 +79,16 @@ export const skillGroups: SkillGroup[] = [
 
 export const projects: Project[] = [
   {
-    title: "Luma",
+    title: "Liora",
     slug: "luma",
     category: "Event Platform",
     summary: "An event platform combining visual invitation editing, mobile previews, private RSVP links and shared memory albums.",
     technologies: ["JavaScript","FastAPI","PostgreSQL","R2","GSAP"],
     year: "Personal Project",
     accent: "#31594d",
-    image: "/projects/luma.png",
+    image: "/projects/liora.webp",
     sourceUrl: "https://github.com/melisau/luma-frontend",
+    liveUrl: "https://liora.melisauyar.com/",
   },
   {
     title: "Mitzi: Paw Path",
@@ -125,6 +126,7 @@ export const projects: Project[] = [
     image: "/projects/be-a-real-developer.png",
     imageFit: "contain",
     sourceUrl: "https://github.com/melisau/RealDev",
+    liveUrl: "https://realdev.melisauyar.com/",
   },
   {
     title: "Budget Buddy",
@@ -136,6 +138,7 @@ export const projects: Project[] = [
     accent: "#0f766e",
     image: "/projects/budget-buddy.png",
     sourceUrl: "https://github.com/melisau/budget-buddy",
+    liveUrl: "https://budgetbuddy.melisauyar.com/",
     imageFit: "contain",
   },
   {
@@ -192,7 +195,7 @@ export const experience: Experience[] = [
     title: "Full-Stack Developer · Bireysel Projeler",
     organization: "Bireysel Projeler",
     period: "Ağustos 2025 — Günümüz",
-    description: "Budget Buddy, Scraply ve Luma'yı bireysel projeler olarak tasarlıyor ve geliştiriyorum. Bütçe takibi, tarayıcı tarafı şifreleme ve dijital davetiye akışları üzerinde çalışıyor; arayüz, API ve veri modellerini geliştiriyorum.",
+    description: "Budget Buddy, Scraply ve Liora'yı bireysel projeler olarak tasarlıyor ve geliştiriyorum. Bütçe takibi, tarayıcı tarafı şifreleme ve dijital davetiye akışları üzerinde çalışıyor; arayüz, API ve veri modellerini geliştiriyorum.",
   },
   {
     title: "Full-Stack Developer",
