@@ -88,6 +88,7 @@ export const projects: Project[] = [
     accent: "#31594d",
     image: "/projects/liora.webp",
     sourceUrl: "https://github.com/melisau/luma-frontend",
+    liveUrl: "https://liora.melisauyar.com/",
   },
   {
     title: "Mitzi: Paw Path",
@@ -125,6 +126,7 @@ export const projects: Project[] = [
     image: "/projects/be-a-real-developer.png",
     imageFit: "contain",
     sourceUrl: "https://github.com/melisau/RealDev",
+    liveUrl: "https://realdev.melisauyar.com/",
   },
   {
     title: "Budget Buddy",
@@ -136,6 +138,7 @@ export const projects: Project[] = [
     accent: "#0f766e",
     image: "/projects/budget-buddy.png",
     sourceUrl: "https://github.com/melisau/budget-buddy",
+    liveUrl: "https://budgetbuddy.melisauyar.com/",
     imageFit: "contain",
   },
   {
