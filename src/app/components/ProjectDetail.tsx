@@ -63,7 +63,7 @@ export function ProjectDetail({ project, language }: { project: ProjectDetailDat
       <p>{content.tagline}</p>
       <div className="detail-actions">
         {project.liveUrl && <a className="button" href={project.liveUrl} target="_blank" rel="noreferrer">{copy.live}<ExternalLink size={16} /></a>}
-        {project.links.map(link => <a className="text-link" key={link.url} href={link.url} target="_blank" rel="noreferrer"><Github size={16} />{link.label === 'GitHub' ? copy.source : link.label}</a>)}
+        {project.links.map(link => <a className="text-link" key={link.url} href={link.url} target="_blank" rel="noreferrer">{link.label === 'GitHub' ? <Github size={16} /> : <ExternalLink size={16} />}{link.label === 'GitHub' ? copy.source : link.label}</a>)}
       </div>
     </header>
     <dl className="detail-facts">

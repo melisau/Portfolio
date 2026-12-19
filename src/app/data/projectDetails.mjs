@@ -171,23 +171,55 @@ export const projectDetails = [
   },
   {
     "slug": "mitzi-paw-path",
-    "title": "Mitzi: Paw Path",
-    "image": "/projects/mitzi-gameplay.webp",
+    "title": "Mitzi: Draw & Rescue Cats",
+    "image": "/projects/mitzi-store-draw.webp",
     "gallery": [
       {
-        "image": "/projects/mitzi-gameplay.webp",
+        "image": "/projects/mitzi-store-draw.webp",
         "captions": {
-          "tr": "Sokak bölümü ve pati joystickleri — Unity’den alınmış gerçek oyun ekran görüntüsü.",
-          "en": "Street level and paw joysticks — an actual game screenshot captured in Unity.",
-          "de": "Straßenlevel und Pfoten-Joysticks — echte Spielaufnahme aus Unity."
+          "tr": "Kendi yolunu çiz: sokak bölümünde çizilen yol — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Draw your own path: a drawn path on the street level — Google Play store screenshot, 18 December 2026.",
+          "de": "Zeichne deinen Weg: gezeichneter Weg im Straßenlevel — Google-Play-Store-Screenshot, 18. Dezember 2026."
         }
       },
       {
-        "image": "/projects/mitzi-home.webp",
+        "image": "/projects/mitzi-store-rescue.webp",
         "captions": {
-          "tr": "Kedi evi, bakım göstergeleri ve oda kontrolleri — Unity’den alınmış gerçek oyun ekran görüntüsü.",
-          "en": "Cat home, care indicators and room controls — an actual game screenshot captured in Unity.",
-          "de": "Katzenzuhause, Pflegeanzeigen und Zimmersteuerung — echte Spielaufnahme aus Unity."
+          "tr": "Kedi dostlarını kurtar: köpekten kaçış ve kapı — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Rescue cat friends: escaping the dog towards the gate — Google Play store screenshot, 18 December 2026.",
+          "de": "Rette Katzenfreunde: Flucht vor dem Hund zum Tor — Google-Play-Store-Screenshot, 18. Dezember 2026."
+        }
+      },
+      {
+        "image": "/projects/mitzi-store-home.webp",
+        "captions": {
+          "tr": "Kedilere bak, evi döşe: kedi evi ve bakım göstergeleri — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Care for cats, decorate home: the cat home and care indicators — Google Play store screenshot, 18 December 2026.",
+          "de": "Katzen pflegen, Zuhause einrichten: Katzenzuhause und Pflegeanzeigen — Google-Play-Store-Screenshot, 18. Dezember 2026."
+        }
+      },
+      {
+        "image": "/projects/mitzi-store-neo.webp",
+        "captions": {
+          "tr": "Neon şehirde zıpla: Neo Teknoloji bölümü — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Jump through a neon city: the Neo Technology level — Google Play store screenshot, 18 December 2026.",
+          "de": "Spring durch die Neonstadt: Neo-Technologie-Level — Google-Play-Store-Screenshot, 18. Dezember 2026."
+        }
+      },
+      {
+        "image": "/projects/mitzi-store-forest.webp",
+        "captions": {
+          "tr": "Büyülü orman kapısını bul: orman bölümü — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Find the magic forest gate: the forest level — Google Play store screenshot, 18 December 2026.",
+          "de": "Finde das magische Waldtor: Waldlevel — Google-Play-Store-Screenshot, 18. Dezember 2026."
+        }
+      },
+      {
+        "image": "/projects/mitzi-store-duck.webp",
+        "captions": {
+          "tr": "Engellerin altından eğilerek geç: cadde bölümü — Google Play mağaza görseli, 18 Aralık 2026.",
+          "en": "Duck under obstacles: the avenue level — Google Play store screenshot, 18 December 2026.",
+          "de": "Unter Hindernissen ducken: Avenue-Level — Google-Play-Store-Screenshot, 18. Dezember 2026."
         }
       }
     ],
@@ -211,11 +243,15 @@ export const projectDetails = [
     ],
     "links": [
       {
+        "label": "Google Play",
+        "url": "https://play.google.com/store/apps/details?id=com.mitzicat.game"
+      },
+      {
         "label": "GitHub",
         "url": "https://github.com/melisau/Mitzi"
       }
     ],
-    "reviewedAt": "2026-10-21",
+    "reviewedAt": "2026-12-19",
     "copy": {
       "tr": {
         "tagline": "Çizerek ya da pati joystickleriyle ilerle; sekiz kediyi iki odalı evinde buluştur.",
@@ -243,8 +279,8 @@ export const projectDetails = [
           "Evde dokunma, oda kaydırma ve eşya düzenlemesini ayırmak: UI ve eşyalardan başlayan hareketler oda geçişi veya yanlış yürüme komutu üretmez.",
           "Mobil sürüm hazırlığı: imzalı AAB/APK, API 36 ve 16 KB sayfa uyumluluğu kontrolleri belgelendi."
         ],
-        "limits": "Android paket ve Play test hazırlığı sürüyor; genel mağaza yayını veya canlı reklam onayı iddia edilmez. Fizik denemeleri tam oyun/gerçek cihaz kabulünün yerine geçmez.",
-        "caption": "Sokak bölümü — Unity’den alınmış gerçek oyun ekran görüntüsü."
+        "limits": "Oyun Android için Google Play'de yayında; iOS sürümü yok. Fizik denemeleri tam oyun/gerçek cihaz kabulünün yerine geçmez.",
+        "caption": "Kendi yolunu çiz — Google Play mağaza görseli."
       },
       "en": {
         "tagline": "Draw a path or use paw joysticks, then bring eight cats together in a two-room home.",
@@ -272,8 +308,8 @@ export const projectDetails = [
           "Separating room swipes, taps and furniture editing prevents gestures starting on UI or objects from causing room changes or unintended movement.",
           "Mobile release preparation documents signed AAB/APK, API 36 and 16 KB compatibility checks."
         ],
-        "limits": "Android package and Play test preparation is ongoing; no general store launch or live-ad approval is claimed. Physics checks are not complete gameplay or device acceptance.",
-        "caption": "Street level — an actual game screenshot captured in Unity."
+        "limits": "The game is live on Google Play for Android; there is no iOS version. Physics checks are not complete gameplay or device acceptance.",
+        "caption": "Draw your own path — Google Play store screenshot."
       },
       "de": {
         "tagline": "Zeichne Wege oder steuere mit Pfoten-Joysticks und vereine acht Katzen in einem Zuhause mit zwei Zimmern.",
@@ -301,8 +337,8 @@ export const projectDetails = [
           "Zimmerwechsel, Tippen und Möbelbearbeitung werden getrennt, damit Gesten über UI oder Objekten keine falschen Bewegungen auslösen.",
           "Signierte AAB/APK, API 36 und 16-KB-Kompatibilität sind dokumentiert."
         ],
-        "limits": "Android-Paket- und Play-Testvorbereitung läuft; kein allgemeiner Store-Start und keine Freigabe für Live-Werbung werden behauptet.",
-        "caption": "Straßenlevel — echte Spielaufnahme aus Unity."
+        "limits": "Das Spiel ist für Android bei Google Play erhältlich; eine iOS-Version gibt es nicht.",
+        "caption": "Zeichne deinen Weg — Google-Play-Store-Screenshot."
       }
     },
     "sourceRevisions": {
