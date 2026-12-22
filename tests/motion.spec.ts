@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 
-const revealed = '.section-heading, .skill-card, .project-card__content, .timeline-item, .contact-form';
+const revealed = '.section-heading, .skill-card, .timeline-item, .contact-form';
 
 test('scrolling reveals sections and never leaves content hidden', async ({ page }) => {
   await page.goto('/');
   const lastCard = page.locator('.skill-card').last();
   await expect(lastCard).toHaveCSS('opacity', '0');
-  for (const section of ['#skills .section-heading', '.skill-card:last-child', '.project-card:last-child .project-card__content', '.timeline-item:last-child', '.contact-form']) {
+  for (const section of ['#skills .section-heading', '.skill-card:last-child', '.timeline-item:last-child', '.contact-form']) {
     const element = page.locator(section);
     await element.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(element).toHaveCSS('opacity', '1');
@@ -19,7 +19,6 @@ test('reduced motion keeps everything visible without scroll animations', async 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   expect(await page.locator(revealed).evaluateAll(items => items.every(item => getComputedStyle(item).opacity === '1' && getComputedStyle(item).animationName === 'none'))).toBe(true);
-  expect(await page.locator('.project-card__image img').evaluateAll(items => items.every(item => getComputedStyle(item).clipPath === 'none'))).toBe(true);
 });
 
 test('navigation marks the section in view', async ({ page }, testInfo) => {
@@ -119,4 +118,10 @@ test('previews load only on mouse hover and never with reduced motion', async ({
   await page.locator('.project-card').nth(1).hover();
   await page.waitForTimeout(400);
   expect(requested).not.toContain('/projects/mitzi-preview.mp4');
+});
+
+test('project cards stay still while scrolling', async ({ page }) => {
+  await page.goto('/');
+  const animated = await page.locator('.project-card, .project-card__content, .project-card__image img').evaluateAll(items => items.filter(item => getComputedStyle(item).animationName !== 'none').length);
+  expect(animated).toBe(0);
 });
