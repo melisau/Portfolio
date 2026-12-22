@@ -20,13 +20,17 @@ import {
   experience,
   navigation,
   profile,
+  projectFilters,
   projects,
   skillGroups,
+  type ProjectFilter,
 } from "./data/portfolio";
 import { useTheme } from "./hooks/useTheme";
 import { languageOptions, translations, type Language } from "./data/i18n";
 import { SafeImage } from './components/atoms/SafeImage';
+import { ProjectPreview } from './components/atoms/ProjectPreview';
 import { ResumeLink } from './components/atoms/ResumeLink';
+import { runViewTransition } from './utils/viewTransition';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useMetadata } from './hooks/useMetadata';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -109,7 +113,7 @@ function Header({ language, setLanguage, copy, detail = false }: { language: Lan
         </nav>
         <div className="nav-actions">
           <label className="language-picker"><span className="sr-only">{copy.languageLabel}</span><select value={language} onChange={(event) => { if (isLanguage(event.target.value)) setLanguage(event.target.value); }} aria-label={copy.languageLabel}>{languageOptions.map((option) => <option value={option.value} key={option.value}>{option.value.toUpperCase()}</option>)}</select></label>
-          <button className="icon-button" onClick={toggleTheme} aria-label={`${theme === "dark" ? copy.themeLight : copy.themeDark}`}>
+          <button className="icon-button" onClick={(event) => toggleTheme(event.currentTarget)} aria-label={`${theme === "dark" ? copy.themeLight : copy.themeDark}`}>
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
           <a className="button button--small header-contact" href={detail ? `${homePath(language)}#contact` : '#contact'} onClick={() => navigate(detail ? `${homePath(language)}#contact` : '#contact')}>{copy.workTogether} <ArrowUpRight size={15} /></a>
@@ -208,13 +212,23 @@ function Skills({ copy }: { copy: Copy }) {
 }
 
 function Projects({ copy, language }: { copy: Copy; language: Language }) {
+  const [filter, setFilter] = useState<ProjectFilter>('all');
+  const visible = projects.map((project, index) => ({ project, index })).filter(({ project }) => filter === 'all' || project.kinds.includes(filter));
   return (
     <section className="section container" id="projects">
       <SectionHeading index="03" eyebrow={copy.section.projects[0]} title={copy.section.projects[1]} description={copy.sectionDescriptions[1]} />
+      <div className="project-filters" role="group" aria-label={copy.filterLabel}>
+        {projectFilters.map(item => (
+          <button type="button" key={item} aria-pressed={filter === item} onClick={() => { if (item !== filter) runViewTransition('filter', () => setFilter(item)); }}>
+            {copy.filters[item]}<span aria-hidden="true">{item === 'all' ? projects.length : projects.filter(project => project.kinds.includes(item)).length}</span>
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" role="status">{filter === 'all' ? '' : `${copy.filters[filter]}: ${visible.length}`}</p>
       <div className="project-list">
-        {projects.map((project, index) => (
-          <article className={`project-card ${project.imageFit === "contain" ? "project-card--contain" : ""}`} key={project.title} style={{ "--project-accent": project.accent, ...(project.imageBackground ? { "--project-image-bg": project.imageBackground } : {}) } as CSSProperties}>
-            <div className="project-card__image"><SafeImage data-project-preview={project.slug} src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} loading="lazy" /><span>0{index + 1}</span></div>
+        {visible.map(({ project, index }) => (
+          <article className={`project-card ${project.imageFit === "contain" ? "project-card--contain" : ""}`} key={project.title} style={{ "--project-accent": project.accent, "--card-name": `card-${project.slug}`, ...(project.imageBackground ? { "--project-image-bg": project.imageBackground } : {}) } as CSSProperties}>
+            <div className="project-card__image"><SafeImage data-project-preview={project.slug} src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} loading="lazy" />{project.preview && <ProjectPreview src={project.preview} />}<span>0{index + 1}</span></div>
             <div className="project-card__content">
               <div className="project-card__meta"><span>{copy.projectCategories[index] ?? project.category}</span><span>{copy.projectYears[index] ?? project.year}</span></div>
               <h3><a className="project-detail-link" href={projectPath(project.slug, language)}>{project.title}</a></h3><p>{copy.projectSummaries[index] ?? project.summary}</p>

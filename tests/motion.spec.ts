@@ -67,3 +67,56 @@ test('Turkish letters use the site fonts and load only where needed', async ({ p
     }).toBe(true);
   }
 });
+
+test('project filter narrows the list, keeps card numbers and restores all projects', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/en/');
+  const filters = page.getByRole('group', { name: 'Filter projects by type' });
+  const titles = page.locator('.project-card h3');
+  await filters.getByRole('button', { name: 'Shopify' }).click();
+  await expect(titles).toHaveText(['Atatürk Digital Archive', 'Custom Shopify Theme Development']);
+  await expect(page.locator('.project-card__image > span')).toHaveText(['06', '07']);
+  await expect(filters.getByRole('button', { name: 'Shopify' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#projects [role="status"]')).toHaveText('Shopify: 2');
+  await filters.getByRole('button', { name: 'Game' }).click();
+  await expect(titles).toHaveText(['Mitzi: Draw & Rescue Cats']);
+  await filters.getByRole('button', { name: 'All' }).click();
+  await expect(titles).toHaveCount(9);
+  await expect(page.locator('html')).not.toHaveAttribute('data-transition');
+  expect(errors).toEqual([]);
+});
+
+test('experience line is drawn while scrolling and complete without motion', async ({ page }) => {
+  const progress = () => page.locator('.timeline').evaluate(node => { const { transform } = getComputedStyle(node, '::after'); return transform === 'none' ? 1 : new DOMMatrix(transform).d; });
+  await page.goto('/');
+  expect(await progress()).toBe(0);
+  await page.locator('.timeline').evaluate(node => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY + node.clientHeight / 2 - window.innerHeight * .65, behavior: 'instant' }));
+  await expect.poll(progress).toBeGreaterThan(.35);
+  expect(await progress()).toBeLessThan(.65);
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect.poll(progress).toBe(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  expect(await progress()).toBe(1);
+});
+
+test('previews load only on mouse hover and never with reduced motion', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === 'mobile', 'Mouse only');
+  const requested: string[] = [];
+  page.on('request', request => { if (request.url().endsWith('.mp4')) requested.push(new URL(request.url()).pathname); });
+  await page.goto('/');
+  const card = page.locator('.project-card').first();
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  expect(requested).toEqual([]);
+  await card.hover();
+  await expect(card.locator('.project-preview')).toHaveClass(/--visible/);
+  expect(new Set(requested)).toEqual(new Set(['/projects/liora-preview.mp4']));
+  await page.mouse.move(0, 0);
+  await expect(card.locator('video')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.project-card').nth(1).hover();
+  await page.waitForTimeout(400);
+  expect(requested).not.toContain('/projects/mitzi-preview.mp4');
+});

@@ -77,33 +77,41 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export const projectFilters = ['all', 'web', 'mobile', 'game', 'shopify'] as const;
+export type ProjectFilter = (typeof projectFilters)[number];
+
 export const projects: Project[] = [
   {
     title: "Liora",
     slug: "luma",
+    kinds: ['web'],
     category: "Event Platform",
     summary: "An event platform combining visual invitation editing, mobile previews, private RSVP links and shared memory albums.",
     technologies: ["JavaScript","FastAPI","PostgreSQL","R2","GSAP"],
     year: "Personal Project",
     accent: "#31594d",
     image: "/projects/liora-card.webp",
+    preview: "/projects/liora-preview.mp4",
     sourceUrl: "https://github.com/melisau/luma-frontend",
     liveUrl: "https://liora.melisauyar.com/",
   },
   {
     title: "Mitzi: Draw & Rescue Cats",
     slug: "mitzi-paw-path",
+    kinds: ['game', 'mobile'],
     category: "2D Game Development",
     summary: "Live on Google Play: a 2D mobile game with drawing and dual paw joysticks, four environments, eight cats, a two-room home and persistent care.",
     technologies: ["Unity","C#","2D Physics","Android"],
     year: "Live on Google Play",
     accent: "#8b5cf6",
     image: "/projects/mitzi-card.webp",
+    preview: "/projects/mitzi-preview.mp4",
     sourceUrl: "https://github.com/melisau/Mitzi",
   },
   {
     title: "Scraply",
     slug: "pin-paper-journal",
+    kinds: ['web', 'mobile'],
     category: "Encrypted Journal Application",
     summary: "An end-to-end encrypted digital journal, live on the web and coming soon to Google Play: paper-style pages, photos, stickers and drawings, a vision board, recovery codes and a Flutter Android app sharing the same encryption.",
     technologies: ["Next.js","TypeScript","Flutter","Supabase","Web Crypto"],
@@ -117,6 +125,7 @@ export const projects: Project[] = [
   {
     title: "Be a Real Developer",
     slug: "be-a-real-developer",
+    kinds: ['web'],
     category: "Developer Learning Platform",
     summary: "A developer practice platform combining 1,312 questions across 13 areas, code labs and project acceptance tests with personal routes and separate AI feedback.",
     technologies: ["JavaScript","Workers / D1","QuickJS","Docker / Piston","OpenAI API"],
@@ -130,6 +139,7 @@ export const projects: Project[] = [
   {
     title: "Budget Buddy",
     slug: "budget-buddy",
+    kinds: ['web'],
     category: "Finance Platform",
     summary: "A finance app combining personal budgets and savings goals with selective family sharing, shared shopping and surprise gift wishlists.",
     technologies: ["Next.js","Supabase Auth","PostgreSQL","Groq","Docker"],
@@ -143,6 +153,7 @@ export const projects: Project[] = [
   {
     title: "Atatürk Digital Archive",
     slug: "ataturk-digital-archive",
+    kinds: ['web', 'shopify'],
     category: "Digital Archive",
     summary: "A BusinessUp project I contributed to, featuring a large-scale digital archive with multi-filter galleries, PDF viewing, light/dark mode, and interactive content sections.",
     technologies: ["Shopify", "Liquid", "JavaScript", "Metafields"],
@@ -156,6 +167,7 @@ export const projects: Project[] = [
   {
     title: "Custom Shopify Theme Development",
     slug: "shopify-theme-development",
+    kinds: ['web', 'shopify'],
     category: "Shopify Development",
     summary: "Custom Shopify Liquid themes and sections for client projects, with a focus on performance and user experience optimization.",
     technologies: ["Shopify", "Liquid", "HTML", "CSS", "JavaScript"],
@@ -166,6 +178,7 @@ export const projects: Project[] = [
   {
     title: "Rogi",
     slug: "rogi",
+    kinds: ['web'],
     category: "Website Audit Platform",
     summary: "A live-site and local-source audit tool with multi-page checks, JavaScript rendering, project report history and evidence-based findings.",
     technologies: ["Node.js","Neon PostgreSQL","Neon Auth","Babel","Playwright"],
@@ -178,6 +191,7 @@ export const projects: Project[] = [
   {
     title: "Navilo",
     slug: "navilo",
+    kinds: ['mobile'],
     category: "Mobile Application",
     summary: "A Flutter app that reads product labels by barcode or photo and checks ingredients against transparent rules, dietary preferences and allergens, with a sourced offline catalogue.",
     technologies: ["Flutter","Dart","ML Kit OCR","Supabase","PostgreSQL"],
