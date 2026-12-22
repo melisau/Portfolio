@@ -209,7 +209,7 @@ test('reduced motion shows a full static phrase without a cursor', async ({ page
 
 test('broken portrait and project images have localized fallbacks', async ({ page }) => {
   await page.route('**/profile.webp', route => route.abort());
-  await page.route('**/projects/liora.webp', route => route.abort());
+  await page.route('**/projects/liora-card.webp', route => route.abort());
   await page.goto('/en/');
   await expect(page.locator('.portrait-frame .image-fallback')).toHaveAttribute('aria-label', /Portrait of Melisa Uyar.*Image unavailable/);
   await page.locator('.project-card').first().scrollIntoViewIfNeeded();
@@ -271,7 +271,7 @@ test('links, local assets and static language metadata are valid', async ({ page
   }
   await expect(page.getByRole('link', { name: 'GitHub', exact: true }).first()).toHaveAttribute('href', 'https://github.com/melisau');
   await expect(page.getByRole('link', { name: 'LinkedIn', exact: true }).first()).toHaveAttribute('href', /^https:\/\/www.linkedin.com\/in\//);
-  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/liora.webp', '/projects/liora-how-it-works.webp', '/projects/liora-features.webp', '/projects/liora-moments.webp', '/projects/liora-mobile.webp', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply-landing.webp', '/projects/scraply-landing-phone.webp', '/projects/scraply-how-it-works.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/mitzi-store-draw.webp', '/projects/mitzi-store-rescue.webp', '/projects/mitzi-store-home.webp', '/projects/mitzi-store-neo.webp', '/projects/mitzi-store-forest.webp', '/projects/mitzi-store-duck.webp', '/projects/navilo.svg']) {
+  for (const url of ['/favicon.svg', '/social-preview.png', '/profile.webp', '/projects/liora.webp', '/projects/liora-card.webp', '/projects/liora-openings.webp', '/projects/liora-guests.webp', '/projects/liora-photos.webp', '/projects/mitzi-cover.webp', '/projects/liora-mobile.webp', '/projects/rogi.png', '/projects/be-a-real-developer.png', '/projects/budget-buddy.png', '/projects/journal.png', '/projects/scraply-landing.webp', '/projects/scraply-landing-phone.webp', '/projects/scraply-how-it-works.webp', '/projects/mitzi-gameplay.webp', '/projects/mitzi-home.webp', '/projects/mitzi-store-draw.webp', '/projects/mitzi-store-rescue.webp', '/projects/mitzi-store-home.webp', '/projects/mitzi-store-neo.webp', '/projects/mitzi-store-forest.webp', '/projects/mitzi-store-duck.webp', '/projects/navilo.svg']) {
     const response = await request.get(url);
     expect(response.ok(), url).toBe(true);
     expect(response.headers()['content-type'], url).toMatch(/^image\//);
@@ -376,13 +376,13 @@ for (const language of ['tr', 'en', 'de'] as const) {
     const project = projectDetails.find(item => item.slug === 'mitzi-paw-path')!;
     await page.goto(language === 'tr' ? '/' : `/${language}/`);
     const card = page.locator('.project-card').nth(1);
-    await expect(card).toHaveClass(/project-card--contain/);
-    await expect(card.locator('img')).toHaveAttribute('src', '/projects/mitzi-store-draw.webp');
+    await expect(card).not.toHaveClass(/project-card--contain/);
+    await expect(card.locator('img')).toHaveAttribute('src', '/projects/mitzi-cover.webp');
     await card.scrollIntoViewIfNeeded();
-    await expect(card.locator('img')).toHaveCSS('object-fit', 'contain');
+    await expect(card.locator('img')).toHaveCSS('object-fit', 'cover');
     await card.locator('.project-detail-link').click();
     await expect(page).toHaveURL(new RegExp(`${projectPath(project.slug, language)}$`));
-    await expect(page.locator('.detail-cover img')).toHaveAttribute('src', '/projects/mitzi-store-draw.webp');
+    await expect(page.locator('.detail-cover img')).toHaveAttribute('src', '/projects/mitzi-cover.webp');
     await expect(page.locator('#detail-media .detail-media-button')).toHaveCount(6);
     for (const [index, item] of project.gallery!.entries()) {
       const button = page.locator('#detail-media .detail-media-button').nth(index);

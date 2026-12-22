@@ -86,7 +86,7 @@ export const projects: Project[] = [
     technologies: ["JavaScript","FastAPI","PostgreSQL","R2","GSAP"],
     year: "Personal Project",
     accent: "#31594d",
-    image: "/projects/liora.webp",
+    image: "/projects/liora-card.webp",
     sourceUrl: "https://github.com/melisau/luma-frontend",
     liveUrl: "https://liora.melisauyar.com/",
   },
@@ -98,8 +98,7 @@ export const projects: Project[] = [
     technologies: ["Unity","C#","2D Physics","Android"],
     year: "Live on Google Play",
     accent: "#8b5cf6",
-    image: "/projects/mitzi-store-draw.webp",
-    imageFit: "contain",
+    image: "/projects/mitzi-cover.webp",
     sourceUrl: "https://github.com/melisau/Mitzi",
   },
   {
