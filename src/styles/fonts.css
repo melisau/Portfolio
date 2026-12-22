@@ -85,3 +85,19 @@
   font-display: swap;
   src: url('/fonts/outfit-800.woff2') format('woff2');
 }
+
+/*
+ * Türkçe ğ, ş, Ğ, Ş, İ: yukarıdaki dosyalarda bulunmaz. Değişken yazı tipi dosyaları (Fontsource, OFL-1.1)
+ * yalnızca bu harfler geçtiğinde iner. Tarayıcının iki dosyayı birlikte kullanması için ağırlıklar tek tek yazılır.
+ */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
+@font-face { font-family: 'Outfit'; font-style: normal; font-weight: 800; font-display: swap; src: url('/fonts/outfit-latin-ext.woff2') format('woff2'); unicode-range: U+011E-011F, U+0130, U+015E-015F; }
