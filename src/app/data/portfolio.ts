@@ -22,7 +22,7 @@ export const profile = {
   email: "melisauyar5225@gmail.com",
   phone: "+90 537 428 00 11",
   location: "Muğla, Türkiye",
-  resumeUrl: "/melisa-uyar-cv.pdf",
+  resumeUrls: { tr: "/melisa-uyar-cv.pdf", en: "/melisa-uyar-cv.pdf", de: "/melisa-uyar-lebenslauf.pdf" },
 };
 
 export const navigation = [
@@ -211,7 +211,7 @@ export const experience: Experience[] = [
     description: "Budget Buddy, Scraply ve Liora'yı bireysel projeler olarak tasarlıyor ve geliştiriyorum. Bütçe takibi, tarayıcı tarafı şifreleme ve dijital davetiye akışları üzerinde çalışıyor; arayüz, API ve veri modellerini geliştiriyorum.",
   },
   {
-    title: "Full-Stack Developer",
+    title: "Junior Full-Stack Developer · Full-Stack Developer Intern",
     organization: "BusinessUp",
     period: "Temmuz 2024 — Ağustos 2025",
     description: "BusinessUp'ta Temmuz 2024'te Full-Stack Developer Intern olarak başladım ve Temmuz 2025'te Junior Full-Stack Developer rolüne geçtim. Bu süreçte ölçeklenebilir Shopify mağazaları ve dinamik medya arşivleri geliştirdim; Shopify Liquid ve Metafields ile özel galeriler ve filtreler oluşturdum, geleneksel perakende markalarının arayüzlerini responsive Shopify temalarına dönüştürdüm.",

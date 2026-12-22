@@ -219,21 +219,21 @@ test('broken portrait and project images have localized fallbacks', async ({ pag
 });
 
 test('published CV downloads the actual PDF in every language', async ({ page, request }) => {
-  const response = await request.get('/melisa-uyar-cv.pdf');
-  expect(response.ok()).toBe(true);
-  expect(response.headers()['content-type']).toContain('application/pdf');
-  const pdf = await response.body();
-  expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
-  expect(pdf.length).toBeGreaterThan(1000);
-  for (const language of ['tr', 'en', 'de'] as const) {
+  for (const [language, file] of [['tr', 'melisa-uyar-cv.pdf'], ['en', 'melisa-uyar-cv.pdf'], ['de', 'melisa-uyar-lebenslauf.pdf']] as const) {
+    const response = await request.get(`/${file}`);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('application/pdf');
+    const pdf = await response.body();
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(pdf.length).toBeGreaterThan(1000);
     await page.goto(language === 'tr' ? '/' : `/${language}/`);
     const link = page.getByRole('link', { name: translations[language].resume, exact: true });
-    await expect(link).toHaveAttribute('href', '/melisa-uyar-cv.pdf');
+    await expect(link).toHaveAttribute('href', `/${file}`);
     await expect(link).toHaveAttribute('download', '');
     const pendingDownload = page.waitForEvent('download');
     await link.click();
     const download = await pendingDownload;
-    expect(download.suggestedFilename()).toBe('melisa-uyar-cv.pdf');
+    expect(download.suggestedFilename()).toBe(file);
     expect(await download.failure()).toBeNull();
   }
 });
@@ -246,7 +246,7 @@ test('missing CV or HTML fallback never creates a fake download', async ({ page 
 });
 
 test('CV network failure keeps a working email alternative', async ({ page }) => {
-  await page.route('**/melisa-uyar-cv.pdf', route => route.abort());
+  await page.route('**/melisa-uyar-lebenslauf.pdf', route => route.abort());
   await page.goto('/de/');
   await expect(page.getByRole('link', { name: 'Lebenslauf anfragen' })).toBeVisible();
   await expect(page.locator('a[download]')).toHaveCount(0);
