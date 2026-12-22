@@ -8,44 +8,45 @@ export const projectDetails = [
       {
         "image": "/projects/liora.webp",
         "captions": {
-          "tr": "Liora tanıtım sayfası: “Her kutlama kişisel bir dokunuşla başlar.”",
-          "en": "Liora landing page: “every celebration begins with something personal”.",
+          "tr": "Liora açılış sayfası: “Her kutlama kişisel bir dokunuşla başlar.”",
+          "en": "Liora home page: “every celebration begins with something personal”.",
           "de": "Liora-Startseite: „jede Feier beginnt mit etwas Persönlichem“."
         }
       },
       {
-        "image": "/projects/liora-how-it-works.webp",
+        "image": "/projects/liora-openings.webp",
         "captions": {
-          "tr": "Nasıl çalışır: davetiyeyi kişiselleştir, bağlantıyı paylaş, yanıtları tek panelde topla.",
-          "en": "How it works: personalise the invitation, share one link, collect replies in one panel.",
-          "de": "So funktioniert es: Einladung gestalten, Link teilen, Antworten in einem Panel sammeln."
-        }
-      },
-      {
-        "image": "/projects/liora-features.webp",
-        "captions": {
-          "tr": "Kişiye özel bağlantı, açılma takibi, masa QR kodu ile fotoğraf ve slayt gösterisi.",
-          "en": "Personal guest links, open tracking, table QR photo sharing and slideshow.",
-          "de": "Persönliche Gastlinks, Öffnungsstatus, Fotoupload per Tisch-QR und Diashow."
-        }
-      },
-      {
-        "image": "/projects/liora-moments.webp",
-        "captions": {
-          "tr": "Etkinlik türü ve renk seçimiyle davetiye önizlemesi.",
-          "en": "Invitation preview with event type and colour choice.",
-          "de": "Einladungsvorschau mit Anlass- und Farbauswahl."
+          "tr": "Dört davetiye açılışı: Kemerli Kapı, Saten Perde, Pul ve Mühürlü Zarf.",
+          "en": "Four invitation openings: arched doors, satin curtain, postage stamp and sealed envelope.",
+          "de": "Vier Einladungsöffnungen: Flügeltür, Satinvorhang, Briefmarke und versiegelter Umschlag."
         }
       },
       {
         "image": "/projects/liora-mobile.webp",
         "captions": {
-          "tr": "390 px mobil görünüm.",
-          "en": "390 px mobile view.",
-          "de": "Mobile Ansicht mit 390 px."
+          "tr": "Telefonda ana sayfa ve dört örnek davetiyenin açılış ekranı.",
+          "en": "The home page and the opening screens of four sample invitations on a phone.",
+          "de": "Startseite und Öffnungsbildschirme von vier Beispieleinladungen auf dem Smartphone."
+        }
+      },
+      {
+        "image": "/projects/liora-guests.webp",
+        "captions": {
+          "tr": "Misafir listesi: davetiyeyi kim açtı, kim geliyor. Tanıtım sayfasındaki örnek veriler.",
+          "en": "Guest list: who opened the invitation and who is coming. Sample data from the home page.",
+          "de": "Gästeliste: wer die Einladung geöffnet hat und wer kommt. Beispieldaten von der Startseite."
+        }
+      },
+      {
+        "image": "/projects/liora-photos.webp",
+        "captions": {
+          "tr": "Masadaki QR kodla toplanan fotoğraflar, slayt gösterisi ve anı defteri.",
+          "en": "Photos collected through table QR codes, with a slideshow and guest book.",
+          "de": "Per Tisch-QR gesammelte Fotos, Diashow und Gästebuch."
         }
       }
     ],
+
     "stack": [
       "JavaScript",
       "FastAPI",
@@ -84,7 +85,7 @@ export const projectDetails = [
         "scope": "Bireysel full-stack proje: iki dilli tanıtım, görsel davetiye düzenleyicisi, mobil önizleme, misafir akışları, FastAPI servisleri ve özel medya yönetimi.",
         "features": [
           "Bölüm arka planları, sticker, kâğıt dokuları, fotoğraf çerçeveleri ve asimetrik sergi düzenleri",
-          "Zarf ve kurdele açılışı; kaydırma animasyonları ve azaltılmış hareket desteği",
+          "Kapı, perde, pul ve mühürlü zarf açılışları; kaydırma animasyonları ve azaltılmış hareket desteği",
           "Kaydetmeden renk, görsel katman ve açılış ayarlarını gösteren 390 px mobil önizleme",
           "Kişisel düzenleme bağlantılı RSVP; kişi sayısı, beslenme notları ve CSV aktarımı",
           "Onaylı fotoğraf ve ziyaretçi defteri, QR yükleme, yinelenen fotoğraf kontrolü ve ZIP albüm aktarımı",
@@ -113,7 +114,7 @@ export const projectDetails = [
         "scope": "Personal full-stack project: bilingual landing, visual invitation editor, mobile preview, guest flows, FastAPI services and private media management.",
         "features": [
           "Section backgrounds, stickers, paper textures, photo frames and asymmetric gallery layouts",
-          "Envelope and ribbon openings, scroll animation and reduced-motion support",
+          "Door, curtain, postage stamp and sealed envelope openings, scroll animation and reduced-motion support",
           "A 390 px mobile preview for unsaved colors, visual layers and opening settings",
           "RSVP with private edit links, party size, dietary notes and CSV export",
           "Moderated photos and guestbook, QR uploads, duplicate detection and ZIP album export",
@@ -142,7 +143,7 @@ export const projectDetails = [
         "scope": "Persönliches Full-Stack-Projekt: zweisprachige Landingpage, visueller Editor, mobile Vorschau, Gästeabläufe, FastAPI-Dienste und private Medienverwaltung.",
         "features": [
           "Abschnittshintergründe, Sticker, Papiertexturen, Fotorahmen und asymmetrische Galerien",
-          "Umschlag- und Schleifenöffnung, Scrollanimationen und reduzierte Bewegung",
+          "Öffnungen mit Tür, Vorhang, Briefmarke und versiegeltem Umschlag, Scrollanimationen und reduzierte Bewegung",
           "390-px-Mobilvorschau für ungespeicherte Farben, Ebenen und Öffnungseinstellungen",
           "Zusagen mit privaten Bearbeitungslinks, Personenzahl, Ernährungshinweisen und CSV-Export",
           "Moderierte Fotos und Gästebuch, QR-Uploads, Duplikatprüfung und ZIP-Albumexport",
@@ -172,7 +173,7 @@ export const projectDetails = [
   {
     "slug": "mitzi-paw-path",
     "title": "Mitzi: Draw & Rescue Cats",
-    "image": "/projects/mitzi-store-draw.webp",
+    "image": "/projects/mitzi-cover.webp",
     "gallery": [
       {
         "image": "/projects/mitzi-store-draw.webp",
@@ -280,7 +281,7 @@ export const projectDetails = [
           "Mobil sürüm hazırlığı: imzalı AAB/APK, API 36 ve 16 KB sayfa uyumluluğu kontrolleri belgelendi."
         ],
         "limits": "Oyun Android için Google Play'de yayında; iOS sürümü yok. Fizik denemeleri tam oyun/gerçek cihaz kabulünün yerine geçmez.",
-        "caption": "Kendi yolunu çiz — Google Play mağaza görseli."
+        "caption": "Mitzi, çizilen buz yolundan geçiyor — oyundan alınmış ekran görüntüsü, kırpılmış."
       },
       "en": {
         "tagline": "Draw a path or use paw joysticks, then bring eight cats together in a two-room home.",
@@ -309,7 +310,7 @@ export const projectDetails = [
           "Mobile release preparation documents signed AAB/APK, API 36 and 16 KB compatibility checks."
         ],
         "limits": "The game is live on Google Play for Android; there is no iOS version. Physics checks are not complete gameplay or device acceptance.",
-        "caption": "Draw your own path — Google Play store screenshot."
+        "caption": "Mitzi crossing a drawn ice path — in-game screenshot, cropped."
       },
       "de": {
         "tagline": "Zeichne Wege oder steuere mit Pfoten-Joysticks und vereine acht Katzen in einem Zuhause mit zwei Zimmern.",
@@ -338,7 +339,7 @@ export const projectDetails = [
           "Signierte AAB/APK, API 36 und 16-KB-Kompatibilität sind dokumentiert."
         ],
         "limits": "Das Spiel ist für Android bei Google Play erhältlich; eine iOS-Version gibt es nicht.",
-        "caption": "Zeichne deinen Weg — Google-Play-Store-Screenshot."
+        "caption": "Mitzi überquert einen gezeichneten Eisweg — Spiel-Screenshot, zugeschnitten."
       }
     },
     "sourceRevisions": {

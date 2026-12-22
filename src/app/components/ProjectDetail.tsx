@@ -71,7 +71,7 @@ export function ProjectDetail({ project, language }: { project: ProjectDetailDat
       {period && <div><dt>{labels.period}</dt><dd>{period}</dd></div>}
       <div><dt>{labels.roleShort}</dt><dd>{content.role}</dd></div>
     </dl>
-    {project.image && <figure className={`detail-cover${project.slug === 'luma' ? ' detail-cover--landing' : ''}`}><SafeImage src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} /><figcaption>{content.caption}</figcaption></figure>}
+    {project.image && <figure className={`detail-cover${['luma', 'mitzi-paw-path'].includes(project.slug) ? ' detail-cover--landing' : ''}`}><SafeImage src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} /><figcaption>{content.caption}</figcaption></figure>}
     {highlights.length > 0 && <section className="detail-highlights" aria-label={labels.highlights}>
       <h2>{labels.highlights}</h2>
       <dl>{highlights.map(item => <div key={item.label.en}><dd>{typeof item.value === 'string' ? item.value : item.value[language]}</dd><dt>{item.label[language]}</dt></div>)}</dl>
