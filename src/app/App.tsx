@@ -29,6 +29,7 @@ import { SafeImage } from './components/atoms/SafeImage';
 import { ResumeLink } from './components/atoms/ResumeLink';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { useMetadata } from './hooks/useMetadata';
+import { useActiveSection } from './hooks/useActiveSection';
 import { initialLanguage, isLanguage, savePreference } from './utils/preferences';
 import { projectDetails } from './data/projectDetails.mjs';
 import { detailLabels } from './data/detailLabels';
@@ -37,6 +38,8 @@ import { ProjectDetail, ProjectNotFound } from './components/ProjectDetail';
 
 type Copy = (typeof translations)[Language];
 
+const sectionLinks = navigation.map(item => item.href);
+
 function Header({ language, setLanguage, copy, detail = false }: { language: Language; setLanguage: (language: Language) => void; copy: Copy; detail?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,6 +47,7 @@ function Header({ language, setLanguage, copy, detail = false }: { language: Lan
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const mobile = useMediaQuery('(max-width: 900px)');
+  const activeSection = useActiveSection(sectionLinks, !detail);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -101,7 +105,7 @@ function Header({ language, setLanguage, copy, detail = false }: { language: Lan
       <div className="container nav">
         <a className="logo" href={detail ? homePath(language) : '#top'} aria-label={copy.homeLabel} onClick={() => navigate(detail ? homePath(language) : '#top')}>{profile.shortName}<span>.</span></a>
         <nav id="main-navigation" className={`nav-links ${open ? "nav-links--open" : ""}`} aria-label={copy.navigationLabel} aria-hidden={mobile && !open ? true : undefined}>
-          {navigation.map((item, index) => { const href = detail ? `${homePath(language)}${item.href}` : item.href; return <a href={href} key={item.href} onClick={() => navigate(href)}>{copy.nav[index]}</a>; })}
+          {navigation.map((item, index) => { const href = detail ? `${homePath(language)}${item.href}` : item.href; return <a href={href} key={item.href} aria-current={activeSection === item.href ? 'location' : undefined} onClick={() => navigate(href)}>{copy.nav[index]}</a>; })}
         </nav>
         <div className="nav-actions">
           <label className="language-picker"><span className="sr-only">{copy.languageLabel}</span><select value={language} onChange={(event) => { if (isLanguage(event.target.value)) setLanguage(event.target.value); }} aria-label={copy.languageLabel}>{languageOptions.map((option) => <option value={option.value} key={option.value}>{option.value.toUpperCase()}</option>)}</select></label>
@@ -210,7 +214,7 @@ function Projects({ copy, language }: { copy: Copy; language: Language }) {
       <div className="project-list">
         {projects.map((project, index) => (
           <article className={`project-card ${project.imageFit === "contain" ? "project-card--contain" : ""}`} key={project.title} style={{ "--project-accent": project.accent, ...(project.imageBackground ? { "--project-image-bg": project.imageBackground } : {}) } as CSSProperties}>
-            <div className="project-card__image"><SafeImage src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} loading="lazy" /><span>0{index + 1}</span></div>
+            <div className="project-card__image"><SafeImage data-project-preview={project.slug} src={project.image} alt={`${project.title} — ${copy.projectImage}`} fallbackLabel={copy.imageUnavailable} loading="lazy" /><span>0{index + 1}</span></div>
             <div className="project-card__content">
               <div className="project-card__meta"><span>{copy.projectCategories[index] ?? project.category}</span><span>{copy.projectYears[index] ?? project.year}</span></div>
               <h3><a className="project-detail-link" href={projectPath(project.slug, language)}>{project.title}</a></h3><p>{copy.projectSummaries[index] ?? project.summary}</p>

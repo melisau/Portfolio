@@ -16,9 +16,22 @@ function figmaAssetResolver() {
   }
 }
 
+// Sayfa geçişinin ilk kareyi içerikle yakalaması için giriş betiği işlenene kadar boyama bekletilir.
+function renderBlockingEntry() {
+  return {
+    name: 'render-blocking-entry',
+    apply: 'build' as const,
+    transformIndexHtml: {
+      order: 'post' as const,
+      handler: (html: string) => html.replace('<script type="module"', '<script type="module" blocking="render"'),
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     figmaAssetResolver(),
+    renderBlockingEntry(),
     // The React and Tailwind plugins are both required for Make, even if
     // Tailwind is not being actively used – do not remove them
     react(),

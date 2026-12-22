@@ -133,7 +133,7 @@ export function ProjectDetail({ project, language }: { project: ProjectDetailDat
         <div className="detail-talk"><div><h2>{labels.talk}</h2><p>{labels.talkText}</p></div><a className="button" href={`${homePath(language)}#contact`}>{copy.workTogether}<ArrowUpRight size={16} /></a></div>
         <a className="detail-next" href={projectPath(next.slug, language)}>
           <div><small>{labels.next}{nextCategory ? ` · ${nextCategory}` : ''}</small><span>{next.title}<ArrowUpRight /></span><p>{next.copy[language].tagline}</p></div>
-          {next.image && <SafeImage src={next.image} alt="" fallbackLabel={copy.imageUnavailable} loading="lazy" />}
+          {next.image && <SafeImage data-project-preview={next.slug} src={next.image} alt="" fallbackLabel={copy.imageUnavailable} loading="lazy" />}
         </a>
       </div>
     </div>

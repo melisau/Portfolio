@@ -1,6 +1,6 @@
 import { useState, type ImgHTMLAttributes } from 'react';
 
-type Props = ImgHTMLAttributes<HTMLImageElement> & { fallbackLabel: string };
+type Props = ImgHTMLAttributes<HTMLImageElement> & { fallbackLabel: string; 'data-project-preview'?: string };
 
 export function SafeImage({ src, alt, fallbackLabel, ...props }: Props) {
   const [failedSource, setFailedSource] = useState<string>();
