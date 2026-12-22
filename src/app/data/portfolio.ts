@@ -98,7 +98,7 @@ export const projects: Project[] = [
     technologies: ["Unity","C#","2D Physics","Android"],
     year: "Live on Google Play",
     accent: "#8b5cf6",
-    image: "/projects/mitzi-cover.webp",
+    image: "/projects/mitzi-card.webp",
     sourceUrl: "https://github.com/melisau/Mitzi",
   },
   {

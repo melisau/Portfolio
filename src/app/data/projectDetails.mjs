@@ -173,7 +173,7 @@ export const projectDetails = [
   {
     "slug": "mitzi-paw-path",
     "title": "Mitzi: Draw & Rescue Cats",
-    "image": "/projects/mitzi-cover.webp",
+    "image": "/projects/mitzi-store-neo.webp",
     "gallery": [
       {
         "image": "/projects/mitzi-store-draw.webp",
@@ -281,7 +281,7 @@ export const projectDetails = [
           "Mobil sürüm hazırlığı: imzalı AAB/APK, API 36 ve 16 KB sayfa uyumluluğu kontrolleri belgelendi."
         ],
         "limits": "Oyun Android için Google Play'de yayında; iOS sürümü yok. Fizik denemeleri tam oyun/gerçek cihaz kabulünün yerine geçmez.",
-        "caption": "Mitzi, çizilen buz yolundan geçiyor — oyundan alınmış ekran görüntüsü, kırpılmış."
+        "caption": "Neon şehirde zıpla — Google Play mağaza görseli."
       },
       "en": {
         "tagline": "Draw a path or use paw joysticks, then bring eight cats together in a two-room home.",
@@ -310,7 +310,7 @@ export const projectDetails = [
           "Mobile release preparation documents signed AAB/APK, API 36 and 16 KB compatibility checks."
         ],
         "limits": "The game is live on Google Play for Android; there is no iOS version. Physics checks are not complete gameplay or device acceptance.",
-        "caption": "Mitzi crossing a drawn ice path — in-game screenshot, cropped."
+        "caption": "Jump through a neon city — Google Play store screenshot."
       },
       "de": {
         "tagline": "Zeichne Wege oder steuere mit Pfoten-Joysticks und vereine acht Katzen in einem Zuhause mit zwei Zimmern.",
@@ -339,7 +339,7 @@ export const projectDetails = [
           "Signierte AAB/APK, API 36 und 16-KB-Kompatibilität sind dokumentiert."
         ],
         "limits": "Das Spiel ist für Android bei Google Play erhältlich; eine iOS-Version gibt es nicht.",
-        "caption": "Mitzi überquert einen gezeichneten Eisweg — Spiel-Screenshot, zugeschnitten."
+        "caption": "Spring durch die Neonstadt — Google-Play-Store-Screenshot."
       }
     },
     "sourceRevisions": {

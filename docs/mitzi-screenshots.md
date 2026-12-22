@@ -1,8 +1,8 @@
 # Mitzi ekran görüntüleri
 
-## 22 Aralık 2026: yazısız kapak
+## 22 Aralık 2026: yazısız kart görseli
 
-Kart ve detay kapağı artık `public/projects/mitzi-cover.webp` kullanır. Başlıklı mağaza görseli kart boyutunda küçük ve kalabalık kaldığı için değiştirildi. Kaynak, `D:/Projects/Mitzi/Builds/Store/20261108/shot-202217.png` ham oyun ekranıdır (1920×1080). Bölüm sayacı ve joystick dışarıda kalacak şekilde kırpıldı (1288×724); başka değişiklik yapılmadı. Altı mağaza görseli galeride kalır.
+Kart `public/projects/mitzi-card.webp` kullanır: `mitzi-store-neo.webp` mağaza görselinin başlığı, çerçevesi ve joystickleri dışarıda kalacak şekilde kırpılmış hâli (1023×724). Detay kapağı aynı görselin tamamıdır. Kasım 2026 kayıtları (`Builds/Store/20261108`) kullanılmaz; o sürümde kedi zeminin biraz üstünde görünüyor.
 
 ## 19 Aralık 2026: Google Play mağaza görselleri
 
