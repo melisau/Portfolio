@@ -49,15 +49,12 @@
 .timeline-dot { z-index: 1; left: calc(-1.75rem - .325rem + 1px); top: 2.2rem; box-shadow: 0 0 0 4px var(--surface-soft); }
 
 @keyframes reveal-up { from { opacity: 0; translate: 0 36px; } }
-@keyframes curtain-right { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-@keyframes curtain-left { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 @keyframes line-draw { from { transform: scaleY(0); } }
 @keyframes dot-light { from { background: var(--muted-foreground); scale: .55; } }
-@keyframes image-drift { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) and (animation-range: cover 0px cover 100px) {
-    .section-heading, .about-lead, .about-copy, .skill-card, .project-card__content, .timeline-item,
+    .section-heading, .about-lead, .about-copy, .skill-card, .timeline-item,
     .contact__copy, .contact-form, .detail-highlights dl > div, .detail-body > section, .detail-talk, .detail-next {
       --reveal-start: 0px;
       animation: reveal-up cubic-bezier(.2, .7, .2, 1) both;
@@ -73,19 +70,6 @@
     .timeline::after { animation: line-draw linear both; animation-timeline: --experience; animation-range: cover 35vh cover calc(100% - 65vh); }
     .timeline-item { view-timeline: --row block; }
     .timeline-dot { animation: dot-light ease-out both; animation-timeline: --row; animation-range: cover 33vh cover 39vh; }
-
-    /* Kart, overflow: hidden taşıdığı için görselin zaman çizgisi kartın kendisinden alınır. */
-    .project-card { view-timeline: --card block; }
-    .project-card__image img {
-      scale: 1.05;
-      animation: curtain-right cubic-bezier(.3, .6, .2, 1) both, image-drift linear both;
-      animation-timeline: --card, --card;
-      animation-range: cover 40px cover 380px, cover 0% cover 100%;
-    }
-    .project-card:nth-child(even) .project-card__image img { animation-name: curtain-left, image-drift; }
-    /* Tamamı görünmesi gereken görseller kırpılmaz ve kaymaz. */
-    .project-card--contain .project-card__image img { scale: none; animation-name: curtain-right, none; }
-    .project-card--contain:nth-child(even) .project-card__image img { animation-name: curtain-left, none; }
   }
 
   /* Kart görselinin detay kapağına dönüşmesi (src/app/utils/pageTransitions.ts) */
