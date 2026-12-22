@@ -126,7 +126,7 @@ function Header({ language, setLanguage, copy, detail = false }: { language: Lan
   );
 }
 
-function Hero({ copy }: { copy: Copy }) {
+function Hero({ copy, language }: { copy: Copy; language: Language }) {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [firstName, ...surnameParts] = profile.name.split(" ");
   const surname = surnameParts.join(" ");
@@ -167,7 +167,7 @@ function Hero({ copy }: { copy: Copy }) {
         <p className="hero__summary">{copy.summary}</p>
         <div className="hero__actions">
           <a className="button" href="#projects">{copy.projectsCta} <ArrowDown size={16} /></a>
-          <ResumeLink label={copy.resume} requestLabel={copy.resumeRequest} unavailableLabel={copy.resumeMissing} />
+          <ResumeLink url={profile.resumeUrls[language]} label={copy.resume} requestLabel={copy.resumeRequest} unavailableLabel={copy.resumeMissing} />
         </div>
         <div className="hero__meta"><SocialLinks /><span /> <p>{copy.location}</p></div>
       </div>
@@ -304,5 +304,5 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
   const detail = Boolean(detailProject || notFound);
-  return <><a className="skip-link" href="#main-content">{copy.skipLink}</a><Header language={language} setLanguage={changeLanguage} copy={copy} detail={detail} /><main id="main-content" tabIndex={-1}>{notFound ? <ProjectNotFound language={language} /> : detailProject ? <ProjectDetail key={detailProject.slug} project={detailProject} language={language} /> : <><Hero copy={copy} /><About copy={copy} /><Skills copy={copy} /><Projects copy={copy} language={language} /><Experience copy={copy} /><Contact copy={copy} /></>}</main><footer><div className="container"><a className="logo" href={detail ? homePath(language) : '#top'} aria-label={copy.homeLabel}>{profile.shortName}<span>.</span></a><p>© {new Date().getFullYear()} {profile.name}. {copy.footer}</p><a href={detail ? '#main-content' : '#top'}>{copy.backTop}</a></div></footer></>;
+  return <><a className="skip-link" href="#main-content">{copy.skipLink}</a><Header language={language} setLanguage={changeLanguage} copy={copy} detail={detail} /><main id="main-content" tabIndex={-1}>{notFound ? <ProjectNotFound language={language} /> : detailProject ? <ProjectDetail key={detailProject.slug} project={detailProject} language={language} /> : <><Hero copy={copy} language={language} /><About copy={copy} /><Skills copy={copy} /><Projects copy={copy} language={language} /><Experience copy={copy} /><Contact copy={copy} /></>}</main><footer><div className="container"><a className="logo" href={detail ? homePath(language) : '#top'} aria-label={copy.homeLabel}>{profile.shortName}<span>.</span></a><p>© {new Date().getFullYear()} {profile.name}. {copy.footer}</p><a href={detail ? '#main-content' : '#top'}>{copy.backTop}</a></div></footer></>;
 }
