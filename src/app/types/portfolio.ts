@@ -8,6 +8,9 @@ export type SocialLink = {
 
 export type Project = {
   slug: string;
+  kinds: Array<'web' | 'mobile' | 'game' | 'shopify'>;
+  /* Kartın üzerine gelince oynayan kısa, sessiz video. */
+  preview?: string;
   title: string;
   category: string;
   summary: string;
